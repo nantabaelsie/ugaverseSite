@@ -1,0 +1,349 @@
+/* Online tours page. Colours, type and spacing come from /css/style-system.css. */
+
+.ot-tour {
+    padding: var(--space-12) 0 var(--section);
+}
+
+.ot-head {
+    max-width: 46rem;
+    margin: 0 auto var(--space-8);
+    text-align: center;
+}
+
+.ot-head h1 {
+    margin: 0 0 var(--space-4);
+    font-family: var(--font-display);
+    font-size: var(--text-h1);
+    line-height: var(--lh-display);
+    color: var(--yellow);
+}
+
+.ot-lead {
+    margin: 0;
+    font-size: var(--text-lead);
+}
+
+/* the player keeps a 16:9 window, never taller than the screen */
+.ot-stage {
+    position: relative;
+    width: 100%;
+    max-width: calc(75vh * 16 / 9);
+    margin: 0 auto;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-md);
+    background: var(--blue-night);
+    box-shadow: var(--shadow);
+}
+
+.ot-stage iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* phones get a square window, so the start screen has room */
+@media (max-width: 39.999rem) {
+    .ot-stage {
+        aspect-ratio: 1 / 1;
+    }
+}
+
+/* ---------- Start screen and loading screen ---------- */
+
+.ot-poster,
+.ot-loader {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    padding: var(--space-4);
+    overflow: hidden;
+    background: var(--blue-night);
+    text-align: center;
+}
+
+.ot-poster[hidden],
+.ot-loader[hidden],
+.ot-loader [data-retry][hidden] {
+    display: none;
+}
+
+.ot-poster__img,
+.ot-loader__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.ot-loader__img {
+    filter: blur(9px);
+    transform: scale(1.08);
+}
+
+.ot-poster::after,
+.ot-loader::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(60% 60% at 50% 48%, rgba(11, 23, 52, 0.7), rgba(11, 23, 52, 0.45)),
+        linear-gradient(0deg, rgba(11, 23, 52, 0.75), transparent 55%);
+}
+
+.ot-poster:hover .ot-poster__img {
+    transform: scale(1.04);
+}
+
+.ot-poster__inner,
+.ot-loader__inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    gap: var(--space-4);
+    width: 100%;
+}
+
+.ot-start {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-4);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--white);
+    font: inherit;
+    cursor: pointer;
+}
+
+.ot-play {
+    display: grid;
+    place-items: center;
+    width: 5.5rem;
+    height: 5.5rem;
+    border-radius: 50%;
+    background: var(--yellow);
+    color: var(--blue-night);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    box-shadow: 0 0 0 10px rgba(242, 196, 15, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ot-start:hover .ot-play,
+.ot-start:focus-visible .ot-play {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 16px rgba(242, 196, 15, 0.2);
+}
+
+.ot-poster__title,
+.ot-loader__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 3vw, 1.9rem);
+    line-height: var(--lh-heading);
+}
+
+.ot-shortcuts {
+    display: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+@media (min-width: 40rem) {
+    .ot-shortcuts {
+        display: flex;
+    }
+}
+
+.ot-pill {
+    min-height: 44px;
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    background: rgba(11, 23, 52, 0.75);
+    color: var(--white);
+    font: inherit;
+    font-size: var(--text-sm);
+    cursor: pointer;
+}
+
+.ot-pill:hover {
+    border-color: var(--yellow);
+    color: var(--yellow);
+}
+
+.ot-loader {
+    transition: opacity 0.5s ease;
+}
+
+.ot-loader.is-leaving {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.ot-loader__bar {
+    position: relative;
+    width: min(14rem, 70%);
+    height: 3px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.ot-loader__bar::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -40%;
+    width: 40%;
+    background: var(--yellow);
+    animation: ot-bar 1.6s ease-in-out infinite;
+}
+
+@keyframes ot-bar {
+    to {
+        left: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ot-loader,
+    .ot-poster__img {
+        transition: none;
+    }
+
+    .ot-loader__bar::before {
+        left: 0;
+        width: 100%;
+        opacity: 0.55;
+        animation: none;
+    }
+}
+
+.ot-start:focus-visible,
+.ot-pill:focus-visible,
+.ot-scenes button:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 2px;
+}
+
+.ot-scenes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+    margin: var(--space-6) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+@media (min-width: 40rem) {
+    .ot-scenes {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (min-width: 64rem) {
+    .ot-scenes {
+        grid-template-columns: repeat(7, 1fr);
+    }
+}
+
+.ot-scenes button {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0 0 var(--space-2);
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--white);
+    font: inherit;
+    font-size: var(--text-sm);
+    cursor: pointer;
+}
+
+.ot-scenes img {
+    width: 100%;
+    height: auto;
+    margin-bottom: var(--space-2);
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.ot-scenes button:hover,
+.ot-scenes button[aria-pressed="true"] {
+    border-color: var(--yellow);
+}
+
+/* ---------- Contact and share ---------- */
+.ot-contact {
+    border-top: 2px solid rgba(255, 255, 255, 0.16);
+}
+
+.ot-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-6);
+    margin-top: var(--space-6);
+}
+
+.ot-share {
+    margin-top: var(--space-8);
+    padding-top: var(--space-2);
+    border-top: 2px solid rgba(255, 255, 255, 0.16);
+}
+
+.ot-share__button {
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    color: var(--white);
+}
+
+.ot-share__copy {
+    padding: var(--space-2) 0;
+    border: 0;
+    background: none;
+    color: var(--yellow);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+    cursor: pointer;
+}
+
+.ot-share__button:hover {
+    border-color: var(--yellow);
+    color: var(--yellow);
+}
+
+.ot-share__copy:hover {
+    color: var(--white);
+}
+
+.ot-share__copy:focus-visible {
+    outline: 3px solid var(--white);
+    outline-offset: 4px;
+}
+
+.ot-share__status {
+    min-height: 1.5em;
+    margin: var(--space-3) 0 0;
+    font-size: var(--text-sm);
+}

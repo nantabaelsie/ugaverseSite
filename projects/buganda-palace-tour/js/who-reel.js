@@ -138,7 +138,7 @@
         opener.hidden = true;
     }
 
-    /* the two pictures beside the contact row swap back and forth (like the Daddy's House pictures on the home page) */
+    /* the two pictures beside the contact row swap back and forth */
     var visual = document.querySelector("[data-visual-slideshow]");
     if (visual && !reduced) {
         var visuals = visual.querySelectorAll("img");

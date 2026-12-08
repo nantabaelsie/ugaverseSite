@@ -48,7 +48,7 @@ html.is-tour-fullscreen body {
     }
 }
 
-/* The poster box: the homepage's gold frame, with the Daddy's House tour's look inside (dark semi-transparent overlay, round play button,
+/* The poster box: the homepage's gold frame, with a darkened tour look inside (dark semi-transparent overlay, round play button,
    pills) and its sizing: 5:4 on phones, 16:10 from 640px up, never taller than the screen. The game itself runs in the popup
    (.htour-modal) further down. */
 .htour-stage {
@@ -158,7 +158,7 @@ html.is-tour-fullscreen body {
 /* Tablets (640px to just under desktop): the same stacked, centred layout as the home page's featured section (tag line, heading and intro
    centred, the picture below), with the two how-to-play cards side by side instead of stacked. */
 @media (min-width: 40rem) and (max-width: 63.999rem) {
-    /* more room at the sides, like the Daddy's House immersive section (its tour sits about 72px in from the screen edge at 820px wide): the heading, intro,
+    /* more room at the sides (the tour sits about 72px in from the screen edge at 820px wide): the heading, intro,
        tour box and cards all share it */
     .htour-tour__layout {
         padding-inline: 1.9rem;
@@ -455,7 +455,7 @@ html.is-tour-fullscreen body {
     line-height: var(--lh-ui);
 }
 
-/* ---------- Tour popup: sized exactly like the Daddy's House fullscreen tour (custom window, not the browser Fullscreen API).
+/* ---------- Tour popup: a fullscreen window (custom window, not the browser Fullscreen API).
    A dark semi-transparent overlay with the game window centred in it and a 16px margin, so the page stays visible around it. Only the X closes it.
    Portrait screens get a 3:4 window, landscape between 4:3 and 3:2 (3:2 in the fallback), and short landscape screens (phones on their side) 16:10. The script sets
    --fs-w and --fs-h (px) from the real visible screen and keeps them current on resize and rotation; the values below are the fallback. ---------- */
@@ -863,7 +863,7 @@ html.is-tour-fullscreen body {
     min-height: 3rem;
 }
 
-/* the location badge above the title: a gold pill with a pin, like the badge on the Daddy's House hero */
+/* the location badge above the title: a gold pill with a pin */
 .htour-badge {
     justify-self: start;   /* on phones the hero is a grid: keep the pill as wide as its text */
     display: inline-flex;

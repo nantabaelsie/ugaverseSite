@@ -3,7 +3,7 @@
 //     iframe inside it, because the game is a 21-24 MB download and the press is a deliberate tap (helps sound and the iPhone motion
 //     permission). Closing the popup removes the game again; the page behind it is locked while the popup is open, so the game
 //     never fights the page for scrolling.
-//   - The popup is sized like the Daddy's House fullscreen tour: a centred window on a dark overlay that keeps the page behind it still.
+//   - The popup is a centred window on a dark overlay that keeps the page behind it still.
 //     The popup closes ONLY with its own X button (and the phone Back button / swipe-back): not on a tap outside the game, and not on Esc.
 //   - The phone Back button (Android) and the swipe-back gesture (iPhone) close the popup instead of leaving the page.
 //   - While a portrait or instrument close-up is open in the game (the game tells us with a message), the popup's X is hidden so it
@@ -33,7 +33,7 @@
     // A page reloaded while the popup was open keeps our history marker; clear it so Back behaves normally.
     if (history.state && history.state.htourOpen) history.replaceState(null, "");
 
-    // Same sizing as the Daddy's House tour: portrait screens get a 3:4 window, landscape between 4:3 and 3:2, and short landscape screens (phones on
+    // Sizing: portrait screens get a 3:4 window, landscape between 4:3 and 3:2, and short landscape screens (phones on
     // their side) 16:10 so the width is not wasted. A 16px margin on phones (32px from 640px wide), and never bigger than the visible screen.
     function sizeWindow() {
         const vv = window.visualViewport;

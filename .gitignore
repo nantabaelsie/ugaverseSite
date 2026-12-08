@@ -17,7 +17,7 @@ __pycache__/
 *.MOV
 
 # Exception: the 360 player's scene videos are served from the repo (Vercel deploys from git)
-!demos/daddys-airbnb/video-360/*.mp4
+!projects/online-tours/video/*.mp4
 
 # Archived and backup material
 Archived Project Media/
@@ -31,6 +31,3 @@ backups/
 *.swp
 *.swo
 __pycache__/
-
-# Tailwind build tool dependencies (run npm install in tools/tailwind/ to restore)
-node_modules/

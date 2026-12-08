@@ -1,5 +1,7 @@
 {
   "redirects": [
+    { "source": "/daddys-house.html", "destination": "/projects/online-tours/", "permanent": false },
+    { "source": "/player.html", "destination": "/projects/online-tours/", "permanent": false },
     {
       "source": "/(.*)",
       "has": [{ "type": "host", "value": "ugaverse.vercel.app" }],

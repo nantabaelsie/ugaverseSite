@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Online tours by Ugaverse Studios: look around 360° scenes of a street, a nature park, land, a rooftop, a gallery and more, and see how a tour can show your place before people visit.">
+    <meta property="og:title" content="Online tours | Ugaverse Studios">
+    <meta property="og:description" content="Look around 360° scenes and see how an online tour can show your place before people visit.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ugaverse Studios">
+    <link rel="canonical" href="https://www.ugaverse.com/projects/online-tours/">
+    <meta property="og:url" content="https://www.ugaverse.com/projects/online-tours/">
+    <meta property="og:image" content="https://www.ugaverse.com/projects/online-tours/images/share-preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Online tours | Ugaverse Studios</title>
+    <link rel="icon" type="image/png" href="/icons/favicon_7Oct2026.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48_7Oct2026.png">
+    <link rel="apple-touch-icon" href="/icons/favicon-apple_7Oct2026.png">
+    <script>
+        /* the reveal only hides things when JavaScript is on; if its script has not started after 3 seconds, show everything */
+        document.documentElement.classList.add("js");
+        setTimeout(function () { if (!document.documentElement.hasAttribute("data-reveal-ready")) document.documentElement.classList.remove("js"); }, 3000);
+    </script>
+    <link rel="stylesheet" href="/css/style-system.css?v=20261208c">
+    <link rel="stylesheet" href="/projects/online-tours/css/online-tours.css?v=20261208c">
+    <script src="/js/site.js?v=20261208c" defer></script>
+    <script src="/js/reveal-system.js?v=20261208c" defer></script>
+    <script src="/js/copy-email.js?v=20261208c" defer></script>
+    <script src="/projects/online-tours/js/online-tours.js?v=20261208c" defer></script>
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="otours">
+    <div class="glow" aria-hidden="true"></div>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a class="logo" href="/" aria-label="Ugaverse home">ugaverse</a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
+                <span class="sr-only">Open navigation</span>
+                <span class="nav-toggle__line" aria-hidden="true"></span>
+                <span class="nav-toggle__line" aria-hidden="true"></span>
+                <span class="nav-toggle__line" aria-hidden="true"></span>
+            </button>
+            <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
+                <ul class="site-nav__list">
+                    <li><a href="#tour">Look around</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="/">Home</a></li>
+                    <li><a class="site-nav__cta" href="https://docs.google.com/forms/d/e/1FAIpQLSc5bg-QyyMmqu6FZcYjOgEsB1uZ6Co4-TjHveCgsK9f9Ded2g/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">Start a project <span class="site-nav__arrow" aria-hidden="true">&rarr;</span></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section class="ot-tour" id="tour">
+            <div class="container">
+                <header class="ot-head">
+                    <p class="eyebrow">Online tours</p>
+                    <h1>Look around</h1>
+                    <p class="ot-lead">Start the tour, then look around.</p>
+                </header>
+
+                <div class="ot-stage" data-stage>
+                    <!-- Loading screen: covers the player until the video is really playing -->
+                    <div class="ot-loader" data-loader hidden>
+                        <img class="ot-loader__img" src="/projects/online-tours/images/city-sunrise.webp" width="1280" height="720" alt="">
+                        <div class="ot-loader__inner">
+                            <span class="logo" aria-hidden="true">ugaverse</span>
+                            <p class="ot-loader__title" data-loader-title role="status">Setting the scene&hellip;</p>
+                            <span class="ot-loader__bar" aria-hidden="true"></span>
+                            <button class="ot-pill" type="button" data-retry hidden>Retry</button>
+                        </div>
+                    </div>
+
+                    <div class="ot-poster" data-poster>
+                        <img class="ot-poster__img" src="/projects/online-tours/images/city-sunrise.webp" width="1280" height="720" alt="">
+                        <div class="ot-poster__inner">
+                            <button class="ot-start" type="button" data-start="0">
+                                <span class="ot-play" aria-hidden="true">360&deg;</span>
+                                <span class="ot-poster__title">Start the 360&deg; tour</span>
+                            </button>
+                            <ul class="ot-shortcuts" aria-label="Or start in one of these scenes">
+                                <li><button class="ot-pill" type="button" data-start="1">Nature Park</button></li>
+                                <li><button class="ot-pill" type="button" data-start="3">Night Traffic</button></li>
+                                <li><button class="ot-pill" type="button" data-start="4">City Rooftop</button></li>
+                                <li><button class="ot-pill" type="button" data-start="5">Art Gallery</button></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- The order here must match the scene list in player.html -->
+                <ul class="ot-scenes" aria-label="Scenes">
+                    <li><button type="button" data-scene="0"><img src="/projects/online-tours/images/kampala-street.webp" width="1280" height="720" alt="" loading="lazy"><span>Kampala Street</span></button></li>
+                    <li><button type="button" data-scene="1"><img src="/projects/online-tours/images/nature-park.webp" width="1280" height="720" alt="" loading="lazy"><span>Nature Park</span></button></li>
+                    <li><button type="button" data-scene="2"><img src="/projects/online-tours/images/land-and-property.webp" width="1280" height="720" alt="" loading="lazy"><span>Land &amp; Property</span></button></li>
+                    <li><button type="button" data-scene="3"><img src="/projects/online-tours/images/night-traffic.webp" width="1280" height="720" alt="" loading="lazy"><span>Night Traffic</span></button></li>
+                    <li><button type="button" data-scene="4"><img src="/projects/online-tours/images/city-rooftop.webp" width="1280" height="720" alt="" loading="lazy"><span>City Rooftop</span></button></li>
+                    <li><button type="button" data-scene="5"><img src="/projects/online-tours/images/art-gallery.webp" width="1280" height="720" alt="" loading="lazy"><span>Art Gallery</span></button></li>
+                    <li><button type="button" data-scene="6"><img src="/projects/online-tours/images/city-sunrise.webp" width="1280" height="720" alt="" loading="lazy"><span>City Sunrise</span></button></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Contact and share, laid out like the Timeless Frames page -->
+        <section class="community ot-contact" id="contact" aria-labelledby="contact-title">
+            <div class="container">
+                <div class="reveal">
+                    <div class="community__text">
+                        <p class="eyebrow">Contact</p>
+                        <h2 id="contact-title">Need an online tour?</h2>
+                        <p>See what&rsquo;s included and how to get started, or contact us to book your online tour.</p>
+                    </div>
+                    <div class="ot-actions" data-copy-host data-copy-show-address>
+                        <a class="button button--yellow button--large" href="/docs/ugaverse-rate-card.pdf" target="_blank" rel="noopener">View packages <span class="sr-only">(PDF, opens in a new tab)</span></a>
+                        <a class="hero__link" href="https://api.whatsapp.com/message/DG6ALDQCU2OBO1?autoload=1&amp;app_absent=0" target="_blank" rel="noopener noreferrer">Chat on WhatsApp <span aria-hidden="true">&rarr;</span></a>
+                        <a class="hero__link" href="mailto:hello@ugaverse.com?subject=Online%20tour">Email us <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                </div>
+                <div class="ot-share reveal">
+                    <div class="ot-actions">
+                        <button class="button button--ghost ot-share__button" type="button" data-share>Share this page</button>
+                        <button class="ot-share__copy" type="button" data-copy-link>Copy link</button>
+                    </div>
+                    <p class="ot-share__status" data-share-status role="status" aria-live="polite"></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <div class="site-footer__brand">
+                <a class="logo" href="/" aria-label="Ugaverse home">ugaverse</a>
+                <p>Your one-stop immersive shop.</p>
+            </div>
+            <nav class="site-footer__links" aria-label="Footer">
+                <a href="/">Ugaverse home</a>
+                <a href="#tour">Look around</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <div class="site-footer__contact">
+                <p class="site-footer__label">Get in touch</p>
+                <div class="site-footer__mail" data-copy-host data-copy-show-address>
+                    <a class="site-footer__email" href="mailto:hello@ugaverse.com">Email: hello@ugaverse.com</a>
+                </div>
+                <a href="https://api.whatsapp.com/message/DG6ALDQCU2OBO1?autoload=1&amp;app_absent=0" target="_blank" rel="noopener noreferrer">Chat with us on WhatsApp</a>
+            </div>
+            <p class="site-footer__legal">&copy; <span data-current-year>2026</span> Ugaverse Studios. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

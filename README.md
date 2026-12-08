@@ -8,21 +8,19 @@ The website for **Ugaverse Studios**, a Ugandan creative technology studio that 
 
 - [Buganda Palace tour](https://www.ugaverse.com/projects/buganda-palace-tour/): an interactive 3D heritage tour.
 - [Timeless Frames](https://www.ugaverse.com/projects/timeless-frames/): a photo exhibition tour.
-- [Daddy's House](https://www.ugaverse.com/daddys-house.html): a project page with a 360° video player.
+- [Online tours](https://www.ugaverse.com/projects/online-tours/): 360° scenes showing how online tours can be used.
 
 ## What's on the site
 
 - **Homepage** (`index.html`): the studio's introduction, how the work is done, and a gallery of photography.
 - **Buganda Palace tour** (`projects/buganda-palace-tour/`): the project page for an interactive 3D heritage tour. The tour itself is a separate build, hosted on its own: see [buganda-palace-tour](https://github.com/nantabaelsie/buganda-palace-tour).
 - **Timeless Frames** (`projects/timeless-frames/`): a project page for a photography project, with its own green and gold theme.
-- **Daddy's House** (`daddys-house.html`): a project page for a short-stay property, with a 360° video player.
-- **360° player** (`player.html`): a WebXR video player built with A-Frame.
+- **Online tours** (`projects/online-tours/`): a page of 360° video scenes with its own WebXR player (`player.html`), built with A-Frame.
 
 ## Built with
 
 - HTML, CSS and vanilla JavaScript. There is no framework and no CMS.
 - [A-Frame](https://aframe.io) for the 360° video player.
-- Tailwind CSS, compiled for the Daddy's House page only.
 - Self-hosted fonts, with a mobile-first responsive layout that works from phone to desktop.
 - Hosted on [Vercel](https://vercel.com), with a permanent redirect from the old `ugaverse.vercel.app` address.
 
