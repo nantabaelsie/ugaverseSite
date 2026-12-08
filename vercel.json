@@ -1,5 +1,6 @@
 {
   "redirects": [
+    { "source": "/docs/ugaverse-rate-card.pdf", "destination": "https://drive.google.com/file/d/1mmjMjVGDOE9TUKqRwYT772DRJt7AkeXR/view?usp=sharing", "permanent": false },
     { "source": "/daddys-house.html", "destination": "/projects/online-tours/", "permanent": false },
     { "source": "/player.html", "destination": "/projects/online-tours/", "permanent": false },
     {

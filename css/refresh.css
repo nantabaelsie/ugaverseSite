@@ -1636,3 +1636,31 @@ button.work-card__go {
         object-position: 50% 50%;
     }
 }
+
+/* ---------- Links to the packages / price list ---------- */
+.rf-create__link--second {
+    margin-left: var(--space-6);
+    white-space: nowrap;
+}
+
+/* the button and its price link share the bottom row of the card, so the buttons stay level across the three cards */
+.rf-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    margin-top: auto;
+}
+
+.rf-card-actions .work-card__go {
+    margin-top: 0;
+}
+
+.rf-prices {
+    color: var(--blue);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+    white-space: nowrap;
+}
