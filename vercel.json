@@ -1,13 +1,26 @@
 {
   "redirects": [
-    { "source": "/docs/ugaverse-rate-card.pdf", "destination": "https://drive.google.com/file/d/1mmjMjVGDOE9TUKqRwYT772DRJt7AkeXR/view?usp=sharing", "permanent": false },
-    { "source": "/daddys-house.html", "destination": "/projects/online-tours/", "permanent": false },
-    { "source": "/player.html", "destination": "/projects/online-tours/", "permanent": false },
+    {
+      "source": "/docs/ugaverse-rate-card.pdf",
+      "destination": "https://drive.google.com/file/d/1mmjMjVGDOE9TUKqRwYT772DRJt7AkeXR/view?usp=sharing",
+      "permanent": false
+    },
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "ugaverse.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "ugaverse.vercel.app"
+        }
+      ],
       "destination": "https://www.ugaverse.com/$1",
       "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/player.html",
+      "destination": "/daddys-house.html"
     }
   ]
 }
