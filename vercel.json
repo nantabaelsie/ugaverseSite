@@ -1,9 +1,14 @@
 {
   "redirects": [
     {
-      "source": "/docs/ugaverse-rate-card.pdf",
-      "destination": "https://drive.google.com/file/d/1mmjMjVGDOE9TUKqRwYT772DRJt7AkeXR/view?usp=sharing",
-      "permanent": false
+      "source": "/projects/buganda-palace-tour",
+      "destination": "/projects/buganda-palace/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/buganda-palace-tour/:path*",
+      "destination": "/projects/buganda-palace/:path*",
+      "permanent": true
     },
     {
       "source": "/(.*)",

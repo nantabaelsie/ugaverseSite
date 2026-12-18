@@ -4,13 +4,16 @@
 (function () {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    document.querySelectorAll("[data-rotate]").forEach((heading) => {
-        const items = Array.from(heading.querySelectorAll(".rf-rotate__item"));
-        if (items.length < 2) return;
-        const scope = heading.closest("[data-rotate-scope]") || heading.parentElement;
+    document.querySelectorAll("[data-rotate-scope]").forEach((scope) => {
+        // the heading may rotate too ([data-rotate] with several items); if it is a single fixed line, the pictures and captions still change on their own
+        const heading = scope.querySelector("[data-rotate]");
+        const items = heading ? Array.from(heading.querySelectorAll(".rf-rotate__item")) : [];
+        const pics = Array.from(scope.querySelectorAll(".rf-about__pic"));
+        const count = Math.max(items.length, pics.length);
+        if (count < 2) return;
         const groups = [
             items,
-            Array.from(scope.querySelectorAll(".rf-about__pic")),
+            pics,
             Array.from(scope.querySelectorAll(".rf-about__caption"))
         ];
         const dots = Array.from(scope.querySelectorAll(".rf-about__dot"));
@@ -19,8 +22,10 @@
         let timer = null;
 
         function show(next) {
-            index = (next + items.length) % items.length;
-            groups.forEach((group) => group.forEach((el, i) => el.classList.toggle("is-active", i === index)));
+            index = (next + count) % count;
+            // the heading lines take turns on their own count (two lines, three pictures); pictures and captions follow the picture number
+            items.forEach((el, i) => el.classList.toggle("is-active", i === index % items.length));
+            groups.slice(1).forEach((group) => group.forEach((el, i) => el.classList.toggle("is-active", i === index)));
             dots.forEach((dot, i) => {
                 dot.classList.toggle("is-active", i === index);
                 dot.setAttribute("aria-current", i === index ? "true" : "false");

@@ -1,19 +1,19 @@
 # Ugaverse Studios website
 
-The website for **Ugaverse Studios**, a Ugandan creative technology studio that makes virtual tours, 360° films and interactive experiences.
+The website for **Ugaverse Studios**, a Ugandan creative technology studio that makes virtual museums.
 
 **Live site:** [www.ugaverse.com](https://www.ugaverse.com)
 
 ## Live demos
 
-- [Buganda Palace tour](https://www.ugaverse.com/projects/buganda-palace-tour/): an interactive 3D heritage tour.
+- [Buganda Palace tour](https://www.ugaverse.com/projects/buganda-palace/): an interactive 3D heritage tour.
 - [Timeless Frames](https://www.ugaverse.com/projects/timeless-frames/): a photo exhibition tour.
 - [Online tours](https://www.ugaverse.com/projects/online-tours/): 360° scenes showing how online tours can be used.
 
 ## What's on the site
 
 - **Homepage** (`index.html`): the studio's introduction, how the work is done, and a gallery of photography.
-- **Buganda Palace tour** (`projects/buganda-palace-tour/`): the project page for an interactive 3D heritage tour. The tour itself is a separate build, hosted on its own: see [buganda-palace-tour](https://github.com/nantabaelsie/buganda-palace-tour).
+- **Buganda Palace tour** (`projects/buganda-palace/`): the project page for an interactive 3D heritage tour. The tour itself is a separate build, hosted on its own: see [buganda-palace-tour](https://github.com/nantabaelsie/buganda-palace-tour).
 - **Timeless Frames** (`projects/timeless-frames/`): a project page for a photography project, with its own green and gold theme.
 - **Online tours** (`projects/online-tours/`): a page of 360° video scenes with its own WebXR player (`player.html`), built with A-Frame.
 

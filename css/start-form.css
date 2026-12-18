@@ -1,0 +1,334 @@
+/* The "Start a project" form, copied from the home page (css/offer.css) so this page can use it without the rest of that file. */
+
+/* ---------- Project form ---------- */
+
+.of-start__grid {
+    display: grid;
+    gap: var(--space-8);
+    align-items: start;
+}
+
+.of-note {
+    margin: var(--space-6) 0 var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border-left: 4px solid var(--yellow);
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.of-contact {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-weight: 700;
+}
+
+.of-contact a {
+    color: var(--blue);
+    text-underline-offset: 4px;
+}
+
+.of-formcard {
+    padding: var(--space-6);
+    background: var(--white);
+    border: 3px solid var(--blue);
+    border-radius: var(--radius-md);
+    box-shadow: 0.625rem 0.625rem 0 rgba(21, 43, 102, 0.2);
+    color: var(--text);
+}
+
+.of-form__title,
+.of-thanks h3 {
+    margin: 0 0 var(--space-6);
+    font-size: var(--text-h3);
+    color: var(--blue);
+}
+
+.of-row {
+    display: grid;
+    gap: 0 var(--space-4);
+}
+
+.of-field {
+    display: block;
+    margin: 0 0 var(--space-4);
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+
+.of-field label,
+.of-field legend {
+    display: block;
+    margin: 0 0 var(--space-2);
+    padding: 0;
+    font-weight: 700;
+    font-size: var(--text-base);
+}
+
+.of-opt {
+    font-weight: 400;
+    opacity: 0.7;
+}
+
+.of-sub {
+    margin-top: var(--space-3) !important;
+}
+
+.of-form input[type="text"],
+.of-form input[type="email"],
+.of-form input[type="tel"],
+.of-form input[type="date"],
+.of-form select,
+.of-form textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: var(--space-3) var(--space-4);
+    border: 2px solid rgba(21, 43, 102, 0.35);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    color: var(--text);
+    font: inherit;
+    font-size: 1rem; /* 16px or more stops phones zooming in on focus */
+}
+
+.of-form textarea {
+    resize: vertical;
+}
+
+.of-form input:focus-visible,
+.of-form select:focus-visible,
+.of-form textarea:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 2px;
+    border-color: var(--blue);
+}
+
+.of-form [aria-invalid="true"] {
+    border-color: #b3261e;
+}
+
+.of-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.of-choices legend {
+    width: 100%;
+}
+
+.of-choices label {
+    position: relative;
+    margin: 0;
+    font-weight: 400;
+}
+
+.of-choices input {
+    position: absolute;
+    opacity: 0;
+}
+
+.of-choices span {
+    display: inline-block;
+    padding: var(--space-2) var(--space-4);
+    border: 2px solid rgba(21, 43, 102, 0.35);
+    border-radius: 999px;
+    cursor: pointer;
+    line-height: var(--lh-ui);
+}
+
+.of-choices input:checked + span {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: var(--white);
+}
+
+.of-choices input:focus-visible + span {
+    outline: 3px solid var(--yellow);
+    outline-offset: 2px;
+}
+
+.of-when {
+    display: grid;
+    gap: var(--space-3);
+}
+
+.of-when input[type="date"]:disabled {
+    opacity: 0.5;
+}
+
+.of-field .of-check {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+    font-weight: 400;
+}
+
+.of-check input {
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: var(--blue);
+}
+
+.of-hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.of-error {
+    margin: 0 0 var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-sm);
+    background: #fde8e6;
+    color: #7a1610;
+    font-weight: 700;
+}
+
+.of-submit {
+    width: 100%;
+}
+
+.of-submit[disabled] {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.of-fine {
+    margin: var(--space-3) 0 0;
+    font-size: var(--text-sm);
+    opacity: 0.75;
+    text-align: center;
+}
+
+.of-thanks p {
+    margin: 0 0 var(--space-4);
+    font-size: var(--text-lead);
+    line-height: var(--lh-body);
+}
+
+@media (min-width: 40rem) {
+    .of-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .of-when {
+        grid-template-columns: minmax(0, 14rem) auto;
+        align-items: center;
+    }
+
+    .of-formcard {
+        padding: var(--space-8);
+    }
+}
+
+@media (min-width: 64rem) {
+    .of-start__grid {
+        grid-template-columns: 5fr 7fr;
+        gap: var(--space-12);
+    }
+
+    .of-start__intro {
+        position: sticky;
+        top: var(--space-24);
+    }
+}
+
+
+/* contact form intro: more space between the heading and the line under it */
+.of-start__intro h2 {
+    margin-bottom: var(--space-6);
+}
+
+/* contact form intro: more space between the line under the heading and the email / WhatsApp links */
+.of-start__intro .studio-lead {
+    margin-bottom: var(--space-8);
+}
+
+.of-start__intro .of-contact {
+    margin-top: var(--space-8);
+}
+
+
+/* the main contact form card: a yellow border (the same yellow outline as the pop-up cards) */
+.of-formcard {
+    border-color: var(--yellow);
+    box-shadow: 0.625rem 0.625rem 0 rgba(21, 43, 102, 0.25);
+}
+
+
+/* main contact form: the blue border is back as it was, with a yellow outline frame sitting behind the card, shifted down and to the right
+   (like the frames behind the Daddy's House photos). The card's own white panel and blue border are drawn by ::after so the frame can sit behind them. */
+.of-formcard {
+    position: relative;
+    border: 3px solid transparent;
+    background: transparent;
+    box-shadow: none;
+}
+
+.of-formcard::before,
+.of-formcard::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    z-index: -1;
+    border-radius: var(--radius-md);
+    pointer-events: none;
+}
+
+.of-formcard::before {
+    border: 3px solid var(--yellow);
+    transform: translate(0.75rem, 0.75rem);
+}
+
+.of-formcard::after {
+    border: 3px solid var(--blue);
+    background: var(--white);
+}
+
+/* keep the white panel and the yellow frame inside the card's own layer, so they are not hidden behind the section's background */
+.of-formcard {
+    isolation: isolate;
+}
+
+/* contact section, desktop: the left column (heading, text, email) becomes sticky the moment the top of the SECTION reaches the bottom of the header.
+   Its place in the section is the section's top padding below that, so the sticky offset is the header height (4rem) plus that padding. */
+@media (min-width: 64rem) {
+    .of-start__intro {
+        top: calc(var(--space-16) + var(--section));
+    }
+}
+
+
+/* this page: the form's heading block (the home page gets these from studio.css) */
+.of-start .studio-lead {
+    margin: 0;
+    font-size: var(--text-lead);
+    line-height: var(--lh-body);
+}
+
+.section--light .of-start__intro h2 {
+    color: var(--blue);
+}
+
+.of-contact a {
+    color: var(--blue);
+}
+
+/* contact form intro: the contact links under the text are gone, so the heading and text get more vertical room; and the faster-reply line at the bottom of the forms */
+.of-start__intro h2 { margin-bottom: var(--space-8); }
+.of-start__intro .studio-lead { margin-bottom: 0; line-height: 1.75; }
+.of-fast, .bk__fast { margin-top: var(--space-2); }
+.of-fast a, .bk__fast a { color: var(--blue-outline); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; opacity: 1; }
+.bk .bk__lead { line-height: 1.7; }
+
+/* contact form section, desktop: the eyebrow, heading and text sit lower, level with the middle of the form card (the section is not otherwise changed) */
+@media (min-width: 64rem) {
+    .of-start__intro { padding-top: var(--space-24); }
+}

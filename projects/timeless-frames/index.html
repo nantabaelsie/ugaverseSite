@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#14392a">
-    <meta name="description" content="TOUR: the Timeless Frames Photo Exhibition. A virtual gallery of wildlife and travel photographs by Ssenyonyi Derrick, made for the exhibition at Kampala Serena Hotel in 2024. It works on phones, tablets and computers.">
-    <meta property="og:title" content="TOUR: Timeless Frames Photo Exhibition | A virtual gallery by Ssenyonyi Derrick">
-    <meta property="og:description" content="Walk through a virtual gallery of wildlife and travel photographs, right in your browser.">
+    <meta name="theme-color" content="#0a3a27">
+    <meta name="description" content="Timeless Frames, a Museum Essentials project by Ugaverse Studios. Walk through a museum of wildlife and travel photographs by Ssenyonyi Derrick, on a phone, computer or VR headset.">
+    <meta property="og:title" content="Timeless Frames: a Museum Essentials project | A virtual museum by Ssenyonyi Derrick">
+    <meta property="og:description" content="Walk through a virtual museum of wildlife and travel photographs, right in your browser.">
     <meta property="og:type" content="website">
     <link rel="canonical" href="https://www.ugaverse.com/projects/timeless-frames/">
     <meta property="og:url" content="https://www.ugaverse.com/projects/timeless-frames/">
@@ -14,12 +14,12 @@
     <meta property="og:image" content="https://www.ugaverse.com/projects/timeless-frames/images/share-preview.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="A walkway in the virtual gallery, between white photo walls, with the title Timeless Frames">
+    <meta property="og:image:alt" content="A walkway in the virtual museum, between white photo walls, with the title Timeless Frames">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://www.ugaverse.com/projects/timeless-frames/images/share-preview.jpg">
-    <meta name="twitter:title" content="TOUR: Timeless Frames Photo Exhibition | A virtual gallery by Ssenyonyi Derrick">
-    <meta name="twitter:description" content="Walk through a virtual gallery of wildlife and travel photographs, right in your browser.">
-    <title>TOUR: Timeless Frames Photo Exhibition | Ugaverse</title>
+    <meta name="twitter:title" content="Timeless Frames: a Museum Essentials project | A virtual museum by Ssenyonyi Derrick">
+    <meta name="twitter:description" content="Walk through a virtual museum of wildlife and travel photographs, right in your browser.">
+    <title>Timeless Frames: a Museum Essentials project | Ugaverse</title>
     <link rel="icon" type="image/png" href="/icons/favicon_7Oct2026.png">
     <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48_7Oct2026.png">
     <link rel="apple-touch-icon" href="/icons/favicon-apple_7Oct2026.png">
@@ -29,14 +29,20 @@
         setTimeout(function () { if (!document.documentElement.hasAttribute("data-reveal-ready")) document.documentElement.classList.remove("js"); }, 3000);
     </script>
     <link rel="stylesheet" href="/css/style-system.css?v=20261113a">
+    <link rel="stylesheet" href="/css/start-form.css?v=20261217c">
+    <link rel="stylesheet" href="/css/booking-popup.css?v=20261221a">
+    <link rel="stylesheet" href="/css/site-footer.css?v=20261218a">
     <link rel="stylesheet" href="/projects/timeless-frames/css/gallery-tour.css?v=20261113a">
-    <link rel="stylesheet" href="/projects/timeless-frames/css/timeless-theme.css?v=20261113a">
+    <link rel="stylesheet" href="/projects/timeless-frames/css/timeless-theme.css?v=20261217a">
+    <link rel="stylesheet" href="/projects/timeless-frames/css/showroom-sections.css?v=20261221a">
+    <script src="/js/strip-system.js?v=20261221a" defer></script>
     <script src="/js/site.js?v=20261113a" defer></script>
     <script src="/js/reveal-system.js?v=20261113a" defer></script>
-    <script src="/js/strip-system.js?v=20261113a" defer></script>
     <script src="/js/copy-email.js?v=20261113a" defer></script>
-    <script src="/js/photo-band.js?v=20261113a" defer></script>
-    <script src="/projects/timeless-frames/js/gallery-tour.js?v=20261113a" defer></script>
+    <script src="/js/photo-band.js?v=20261218b" defer></script>
+    <script src="/projects/timeless-frames/js/gallery-tour.js?v=20261217a" defer></script>
+    <script src="/js/project-form.js?v=20261220a" defer></script>
+    <script src="/projects/timeless-frames/js/who-reel.js?v=20261218a" defer></script>
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     </script>
@@ -57,50 +63,50 @@
             </button>
             <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
                 <ul class="site-nav__list">
-                    <li><a href="#tour">Tour</a></li>
-                    <li><a href="#about">Story</a></li>
-                    <li><a href="#reviews">Feedback</a></li>
-                    <li><a class="site-nav__cta" href="https://docs.google.com/forms/d/e/1FAIpQLSc5bg-QyyMmqu6FZcYjOgEsB1uZ6Co4-TjHveCgsK9f9Ded2g/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">Tell us your story <span class="site-nav__arrow" aria-hidden="true">&rarr;</span></a></li>
+                    <li><a href="/#essentials">Museums</a></li>
+                    <li><a href="/#our-work">Our work</a></li>
+                    <li><a href="/#prices">Events &amp; more</a></li>
+                    <li><a href="/#about">About</a></li>
+                    <li><a class="site-nav__cta" href="#start">Start a project <span class="site-nav__arrow" aria-hidden="true">&rarr;</span></a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
     <main id="main-content">
-        <!-- 1. Title and a slideshow of the gallery (the homepage hero layout: text left, framed picture right; stacked on phones) -->
+        <!-- 1. Title and a slideshow of the museum (the homepage hero layout: text left, framed picture right; stacked on phones) -->
         <section class="hero htour-hero" id="top">
             <div class="container hero__grid">
                 <div class="hero__content">
                     <p class="htour-badge reveal">
                         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-                        <span>Virtual exhibition</span><span aria-hidden="true">&middot;</span><span>Kampala, Uganda</span>
+                        <span>Museum Essentials</span><span aria-hidden="true">&middot;</span><span>Photo exhibition</span><span aria-hidden="true">&middot;</span><span>Kampala, Uganda</span>
                     </p>
                     <h1 class="reveal" style="--d: 80ms">Walk through Timeless Frames</h1>
-                    <p class="hero__copy reveal" style="--d: 160ms">A virtual gallery of wildlife and travel photographs by Ssenyonyi Derrick, made for his photo exhibition in 2024.</p>
-                    <ul class="about-card__chips htour-chips reveal" style="--d: 190ms" role="list" aria-label="What you can do in the tour">
+                    <p class="hero__copy reveal" style="--d: 160ms">A virtual museum of wildlife and travel photos by Ssenyonyi Derrick, made for his debut exhibition.</p>
+                    <ul class="about-card__chips htour-chips reveal" style="--d: 190ms" role="list" aria-label="What you can do in the museum">
                         <li>Walk around</li>
-                        <li>See wildlife and views</li>
+                        <li>Wildlife and views</li>
                         <li>Look closer</li>
                     </ul>
                     <div class="hero__actions reveal" style="--d: 220ms">
-                        <a class="button button--yellow button--large" href="#tour"><span class="htour-cta-long">Start the tour</span><span class="htour-cta-short">Open the tour</span> <span class="button__arrow" aria-hidden="true">&darr;</span></a>
-                        <a class="hero__link" href="#about">Our story <span aria-hidden="true">&rarr;</span></a>
+                        <a class="button button--yellow button--large" href="#tour"><span class="htour-cta-long">Step inside</span><span class="htour-cta-short">Step inside</span> <span class="button__arrow" aria-hidden="true">&darr;</span></a>
                     </div>
                 </div>
 
                 <figure class="hero__visual hero__visual--card reveal" style="--d: 200ms">
                     <div class="hero__media">
                         <div class="hero-media-stage">
-                            <div class="hero-media-slideshow" role="group" aria-label="Pictures of the Timeless Frames virtual gallery">
-                                <img src="/projects/timeless-frames/images/slide-1.webp" width="1040" height="780" data-caption="The Timeless Frames photo exhibition" alt="A walkway between white photo walls in the virtual gallery, with Timeless Frames posters on the brick walls on each side" class="is-active" fetchpriority="high">
+                            <div class="hero-media-slideshow" role="group" aria-label="Pictures of the Timeless Frames virtual museum">
+                                <img src="/projects/timeless-frames/images/slide-1.webp" width="1040" height="780" data-caption="The Timeless Frames photo exhibition" alt="A walkway between white photo walls in the virtual museum, with Timeless Frames posters on the brick walls on each side" class="is-active" fetchpriority="high">
                                 <img src="/projects/timeless-frames/images/slide-2.webp" width="1040" height="780" data-caption="The Timeless Frames photo exhibition" alt="A white wall covered by a large photo of flamingos standing in water, with a Timeless Frames poster on the next wall" aria-hidden="true" loading="lazy">
-                                <img src="/projects/timeless-frames/images/slide-3.webp" width="1040" height="780" data-caption="The Timeless Frames photo exhibition" alt="A photo of two lion cubs on a wooden easel in the virtual gallery" aria-hidden="true" loading="lazy">
-                                <img src="/projects/timeless-frames/images/slide-4.webp" width="1040" height="780" data-caption="The Timeless Frames photo exhibition" alt="A large photo of two antelope against an orange sunset, on a gallery wall" aria-hidden="true" loading="lazy">
-                                <img src="/projects/timeless-frames/images/slide-5.webp" width="1040" height="780" data-caption="The Timeless Frames photo exhibition" alt="A wall-sized photo of an eagle in flight along a gallery hall" aria-hidden="true" loading="lazy">
-                                <img src="/projects/timeless-frames/images/slide-6.webp" width="1040" height="780" data-caption="The Timeless Frames photo exhibition" alt="A welcome desk and a banner in the gallery, with a large photo of a blue lake and green hills behind" aria-hidden="true" loading="lazy">
+                                <img src="/projects/timeless-frames/images/slide-3.webp" width="1040" height="780" data-caption="The Timeless Frames photo exhibition" alt="A photo of two lion cubs on a wooden easel in the virtual museum" aria-hidden="true" loading="lazy">
+                                <img src="/projects/timeless-frames/images/slide-4.webp" width="1040" height="780" data-caption="The Timeless Frames photo exhibition" alt="A large photo of two antelope against an orange sunset, on a museum wall" aria-hidden="true" loading="lazy">
+                                <img src="/projects/timeless-frames/images/slide-5.webp" width="1040" height="780" data-caption="The Timeless Frames photo exhibition" alt="A wall-sized photo of an eagle in flight along a museum hall" aria-hidden="true" loading="lazy">
+                                <img src="/projects/timeless-frames/images/slide-6.webp" width="1040" height="780" data-caption="The Timeless Frames photo exhibition" alt="A welcome desk and a banner in the museum, with a large photo of a blue lake and green hills behind" aria-hidden="true" loading="lazy">
                             </div>
                             <script>
-                                /* On phones the first picture is the tour poster further down, so it is taken out of the slideshow before the slideshow starts
+                                /* On phones the first picture is the museum poster further down, so it is taken out of the slideshow before the slideshow starts
                                    (site.js runs after this). Tablets and desktop keep all six pictures. */
                                 (function () {
                                     if (!window.matchMedia("(max-width: 39.999rem)").matches) return;
@@ -126,51 +132,51 @@
                             <button class="hero-media-nav hero-media-nav--prev" type="button" aria-label="Previous picture">&lsaquo;</button>
                             <button class="hero-media-nav hero-media-nav--next" type="button" aria-label="Next picture">&rsaquo;</button>
                         </div>
-                        <figcaption><span data-slide-caption>The Timeless Frames photo exhibition</span><a class="htour-cap-cta" href="#tour">Start the tour <span aria-hidden="true">&darr;</span></a></figcaption>
+                        <figcaption><span data-slide-caption>The Timeless Frames photo exhibition</span><a class="htour-cap-cta" href="#tour">Step inside <span aria-hidden="true">&darr;</span></a></figcaption>
                     </div>
                 </figure>
             </div>
         </section>
 
-        <div class="strip" aria-label="About this tour">
+        <div class="strip" data-strip-pause aria-label="About this museum">
             <div class="strip__track">
-                <ul class="strip__list"><li>A virtual photo exhibition</li><li>Photographs by Ssenyonyi Derrick</li><li>Made by Ugaverse Studios</li><li>Created in 2024</li><li>Phone, tablet or computer</li><li>Made in Uganda</li></ul>
-                <ul class="strip__list" aria-hidden="true"><li>A virtual photo exhibition</li><li>Photographs by Ssenyonyi Derrick</li><li>Made by Ugaverse Studios</li><li>Created in 2024</li><li>Phone, tablet or computer</li><li>Made in Uganda</li></ul>
+                <ul class="strip__list"><li>Walk the gallery</li><li>Wildlife and travel - photography</li><li>Click any photo</li><li>for mobile, pc &amp; vr</li></ul>
+                <ul class="strip__list" aria-hidden="true"><li>Walk the gallery</li><li>Wildlife and travel - photography</li><li>Click any photo</li><li>for mobile, pc &amp; vr</li></ul>
             </div>
         </div>
 
-        <!-- 2. The tour: the same colour and pinned glow as the hero (class "hero"), so the two sections join without a seam -->
+        <!-- 2. The museum: the same colour and pinned glow as the hero (class "hero"), so the two sections join without a seam -->
         <section class="hero htour-tour" id="tour">
             <div class="container">
                 <div class="htour-tour__layout">
-                    <p class="eyebrow htour-tour__eyebrow reveal">Explore it yourself</p>
-                    <h2 class="htour-tour__title reveal">Walk the gallery</h2>
-                    <p class="htour-lead htour-tour__lead reveal">Walk through the gallery and look closer at the photographs, right here in your browser.</p>
+                    <p class="eyebrow htour-tour__eyebrow reveal">Try it now</p>
+                    <h2 class="htour-tour__title reveal">Step inside the museum</h2>
+                    <p class="htour-lead htour-tour__lead reveal">Walk between the photo walls and click any photo to look closer, right here in your browser.</p>
 
                     <div class="htour-tour__tour reveal">
                         <div class="htour-stage">
                             <div class="htour-poster" data-tour-poster>
                                 <picture>
                                     <source media="(max-width: 39.999rem)" srcset="/projects/timeless-frames/images/slide-1.webp">
-                                    <img src="/projects/timeless-frames/images/poster.webp" width="1553" height="797" alt="A walkway between white photo walls in the virtual gallery" loading="lazy">
+                                    <img src="/projects/timeless-frames/images/poster.webp" width="1553" height="797" alt="A walkway between white photo walls in the virtual museum" loading="lazy">
                                 </picture>
                                 <span class="htour-poster__shade"></span>
                                 <div class="htour-poster__content">
                                     <button class="htour-start" type="button" data-tour-play>
                                         <span class="htour-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>
-                                        <span class="htour-poster__title">Walk the gallery</span>
+                                        <span class="htour-poster__title">Enter the museum</span>
                                     </button>
-                                    <!-- Both pills start the same tour: the game picks the right controls for the device by itself -->
+                                    <!-- Both pills start the same museum: the game picks the right controls for the device by itself -->
                                     <ul class="htour-rooms" aria-label="Works on">
-                                        <li><button type="button" aria-label="Play the tour on a phone or tablet">Phone/Tablet</button></li>
-                                        <li><button type="button" aria-label="Play the tour on a laptop or PC">Laptop/PC</button></li>
+                                        <li><button type="button" aria-label="Enter the museum on a phone or tablet">Phone/Tablet</button></li>
+                                        <li><button type="button" aria-label="Enter the museum on a laptop or PC">Laptop/PC</button></li>
                                     </ul>
                                     <p class="htour-poster__note">Takes a few seconds to load</p>
                                 </div>
                             </div>
                         </div>
-                        <!-- Only a small, quiet text link, so nobody is tempted to use it when the tour works fine in the popup -->
-                        <p class="htour-fallback"><span>Can&rsquo;t start this tour?</span> <a href="https://timeless-frames.vercel.app" target="_blank" rel="noopener noreferrer">Open in a new window <span aria-hidden="true">&#x2197;</span></a></p>
+                        <!-- Only a small, quiet text link, so nobody is tempted to use it when the museum works fine in the popup -->
+                        <p class="htour-fallback"><span>Can&rsquo;t open the museum?</span> <a href="https://timeless-frames.vercel.app" target="_blank" rel="noopener noreferrer">Open in a new window <span aria-hidden="true">&#x2197;</span></a></p>
                         <p class="htour-hint" data-inapp-note hidden>It looks like you are using the built-in browser of an app. These often block motion, sound or fullscreen, so for the best experience tap <strong>Open in a new window</strong> or open this page in Chrome or Safari.</p>
                     </div>
 
@@ -199,19 +205,230 @@
             </div>
         </section>
 
-        <!-- 3. The story behind the project: a short paragraph and one picture -->
-        <section class="section section--light tf-story" id="about" aria-labelledby="about-title">
+        <!-- Facts row -->
+        <section class="htour-facts" aria-label="About this project">
+            <div class="container">
+                <ul class="htour-facts__list" role="list">
+                    <li>Museum Essentials</li>
+                    <li>Photos by Ssenyonyi Derrick</li>
+                    <li>Phone, computer and VR headset</li>
+                    <li>Made by Ugaverse Studios</li>
+                </ul>
+            </div>
+        </section>
+
+
+        <!-- Why go virtual: five items, each with a Challenge and a Solution line -->
+        <section class="section section--light htour-problem" id="why" aria-labelledby="why-title">
+            <div class="container">
+                <header class="htour-problem__head reveal">
+                    <p class="eyebrow">Why go virtual</p>
+                    <h2 id="why-title">Virtual museums never have to close.</h2>
+                </header>
+                <ul class="htour-problem__grid reveal" role="list">
+                    <li class="htour-limit">
+                        <h3>Short runs</h3>
+                        <p class="htour-limit__challenge"><b class="htour-limit__label">Challenge:</b> An exhibition closes after a few days or weeks.</p>
+                        <p class="htour-limit__answer"><b class="htour-limit__label">Solution:</b> A virtual museum stays open long after the event.</p>
+                    </li>
+                    <li class="htour-limit">
+                        <h3>Limited walls</h3>
+                        <p class="htour-limit__challenge"><b class="htour-limit__label">Challenge:</b> There&rsquo;s only so much space to hang work.</p>
+                        <p class="htour-limit__answer"><b class="htour-limit__label">Solution:</b> A virtual museum can hold a whole collection.</p>
+                    </li>
+                    <li class="htour-limit">
+                        <h3>Buyers far away</h3>
+                        <p class="htour-limit__challenge"><b class="htour-limit__label">Challenge:</b> Collectors and fans abroad can&rsquo;t come to the opening.</p>
+                        <p class="htour-limit__answer"><b class="htour-limit__label">Solution:</b> A virtual museum lets them walk through from anywhere.</p>
+                    </li>
+                    <li class="htour-limit">
+                        <h3>Flat photos online</h3>
+                        <p class="htour-limit__challenge"><b class="htour-limit__label">Challenge:</b> Pictures of art on a website feel small and flat.</p>
+                        <p class="htour-limit__answer"><b class="htour-limit__label">Solution:</b> A virtual museum shows the work at scale, in a real space.</p>
+                    </li>
+                    <li class="htour-limit">
+                        <h3>Missing details</h3>
+                        <p class="htour-limit__challenge"><b class="htour-limit__label">Challenge:</b> Labels only say so much.</p>
+                        <p class="htour-limit__answer"><b class="htour-limit__label">Solution:</b> A virtual museum lets every piece carry its full story.</p>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- The client story (id stays "about"): in the same section as Why go virtual, so the background and pattern flow on without a seam -->
+            <div class="tf-story" id="about" aria-labelledby="about-title" role="group">
             <div class="container tf-story__grid">
                 <div class="tf-story__text">
-                    <p class="eyebrow reveal">The Timeless Frames story</p>
-                    <h2 id="about-title" class="reveal">A first look at the exhibition</h2>
-                    <p class="reveal">Before the Timeless Frames exhibition, Ssenyonyi Derrick wanted to give people an idea of what it would feel like to walk through it, through a virtual gallery.</p>
-                    <p class="reveal">Guests tried it on VR headsets at the Timeless Frames press conference, and later on at the photo exhibition on 20 September 2024, at Kampala Serena Hotel.</p>
+                    <p class="eyebrow reveal">The client story</p>
+                    <h2 id="about-title" class="reveal">A first look before the opening</h2>
+                    <h3 class="tf-story__sub reveal">What Ssenyonyi needed</h3>
+                    <p class="reveal">Before his debut exhibition, photographer Ssenyonyi Derrick wanted people to get a feel for the show before it opened.</p>
+                    <h3 class="tf-story__sub reveal">What we built</h3>
+                    <p class="reveal">A virtual museum of his photos that people could walk through on the web and in VR.</p>
+                    <h3 class="tf-story__sub reveal">How it was used</h3>
+                    <p class="reveal">Guests tried it in VR headsets at the press conference and at the opening on 20 September 2024 at Kampala Serena Hotel.</p>
                 </div>
                 <figure class="tf-story__photo reveal">
                     <img src="/images/web/timeless-frames-vr-full.webp" width="1800" height="1200" alt="A woman in a cream top fits a VR headset on a man in a navy suit, in front of the Timeless Frames photo exhibition banner" loading="lazy">
                     <figcaption>Guiding guests through the virtual exhibition, 2024.</figcaption>
                 </figure>
+            </div>
+            <div class="container tf-story__foot">
+                <!-- CLIENT QUOTE: replace [QUOTE] below with his words. While it still says [QUOTE], this block stays hidden. -->
+                <figure class="tf-quote reveal" data-tf-quote>
+                    <blockquote><p>[QUOTE]</p></blockquote>
+                    <figcaption>Ssenyonyi Derrick, photographer</figcaption>
+                </figure>
+                <script>
+                    (function () {
+                        var q = document.querySelector("[data-tf-quote]");
+                        if (q && q.textContent.indexOf("[QUOTE]") !== -1) q.hidden = true;
+                    })();
+                </script>
+            </div>
+            </div>
+        </section>
+
+        <!-- How we make it: the same vertical timeline as "How it works" on the home page -->
+        <section class="section htour-process" id="process" aria-labelledby="process-title">
+            <div class="container">
+                <header class="htour-process__head reveal">
+                    <h2 id="process-title">How we make it</h2>
+                    <p class="htour-process__intro">From the first meeting to opening night: the same steps behind Timeless Frames and every museum we build.</p>
+                </header>
+                <ol class="hw__steps">
+                    <li class="hw__step reveal">
+                        <div class="hw__pic"><img class="hw__img" src="/projects/buganda-palace/images/story-3.webp" width="600" height="600" alt="A group of people seen from behind, sitting in a red-walled hut covered with colourful paintings while a man explains them" loading="lazy"></div>
+                        <div class="hw__text">
+                            <span class="hw__num" aria-hidden="true">1</span>
+                            <h3>First meeting</h3>
+                            <p>We meet you and learn the story you want to tell.</p>
+                        </div>
+                    </li>
+                    <li class="hw__step reveal">
+                        <div class="hw__pic"><img class="hw__img" src="/projects/buganda-palace/images/process-3.webp" width="600" height="600" alt="Team members measuring the palace driveway with a yellow tape measure" loading="lazy"></div>
+                        <div class="hw__text">
+                            <span class="hw__num" aria-hidden="true">2</span>
+                            <h3>Research and capture</h3>
+                            <p>We collect photos, scans, measurements and recordings.</p>
+                        </div>
+                    </li>
+                    <li class="hw__step reveal">
+                        <div class="hw__pic"><img class="hw__img" src="/projects/buganda-palace/images/process-4.webp" width="600" height="600" alt="The 3D model of the Buganda Palace open in the Unity editor on a laptop" loading="lazy"></div>
+                        <div class="hw__text">
+                            <span class="hw__num" aria-hidden="true">3</span>
+                            <h3>Build</h3>
+                            <p>We design an interactive space people can walk through on web and in VR.</p>
+                        </div>
+                    </li>
+                    <li class="hw__step reveal">
+                        <div class="hw__pic"><img class="hw__img" src="/images/web/timeless-frames-vr.webp" width="600" height="600" alt="A guest putting on a VR headset at the Timeless Frames exhibition" loading="lazy"></div>
+                        <div class="hw__text">
+                            <span class="hw__num" aria-hidden="true">4</span>
+                            <h3>Launch &amp; share</h3>
+                            <p>We publish it and help people find your experience with links, QR codes and social posts.</p>
+                        </div>
+                    </li>
+                    <li class="hw__step reveal">
+                        <div class="hw__pic"><img class="hw__img" src="/images/web/enju-launch.webp" width="600" height="600" alt="A man using a VR headset and hand controllers at the Enju Heritage launch" loading="lazy"></div>
+                        <div class="hw__text">
+                            <span class="hw__num" aria-hidden="true">5</span>
+                            <h3>Care</h3>
+                            <p>We host it and keep it working for a year, make small updates and send you visitor reports.</p>
+                        </div>
+                    </li>
+                    <li class="hw__step reveal">
+                        <div class="hw__pic"><img class="hw__img" src="/images/web/step-6-vr-guide.jpg" width="600" height="600" alt="A team member showing a man in a VR headset how to use the hand controllers, with another guest in headphones behind them" loading="lazy"></div>
+                        <div class="hw__text">
+                            <span class="hw__num" aria-hidden="true">6</span>
+                            <h3>Your choice</h3>
+                            <p>Continue the care after a year, or keep your files and run it yourself.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- What you get: the Museum Essentials offer, as on the home page -->
+        <section class="section section--light rf-explore ox ox-offer" id="get">
+            <div class="container">
+                <header class="ox-offer__head reveal">
+                    <p class="eyebrow">Museum Essentials</p>
+                    <h2 class="ox__headline">A collection of your best work.</h2>
+                    <p class="ox__audience">For artists, galleries, exhibitions and brands.</p>
+                </header>
+                <div class="ox__top">
+                    <div class="ox__text ox-offer__card reveal">
+                        <p class="ox__priceline">From UGX 6M &asymp; USD 1,500<span class="ox__time">Timeline: About 2 weeks</span></p>
+                        <h3 class="ox-offer__includes-title">Includes</h3>
+                        <ul class="ox-offer__list" role="list">
+                            <li>One space designed around your look and audience</li>
+                            <li>Up to 20 pieces with titles and details</li>
+                            <li>Finished files for web and VR, yours to keep</li>
+                            <li>A year of hosting, small updates and tech support</li>
+                            <li>Quarterly visitor reports</li>
+                            <li>A link and QR code to share it</li>
+                        </ul>
+                        <p class="ox-offer__quote">Every project is different. The final quote comes after the call.</p>
+                        <div class="ox__actions"><a class="button button--yellow button--large" href="#start" data-preselect-create="Museum Essentials">Start with Essentials</a></div>
+                    </div>
+                    <figure class="ox__figure reveal" style="--d: 100ms">
+                        <img src="/projects/timeless-frames/images/slide-1.webp" width="1040" height="780" alt="A virtual museum hallway with framed wildlife photographs and Timeless Frames banners" loading="lazy">
+                        <figcaption class="ox__caption"><span class="ox__caption-text"><strong>Timeless Frames</strong> &ndash; A virtual photo exhibition.</span></figcaption>
+                    </figure>
+                </div>
+                <!-- PLACEHOLDER (Ian): second Museum Essentials example, the immersive museum, once it is public. Add a second <figure class="ox__figure"> here with its photo and link. -->
+                <p class="ox-offer__note">Visit on phone, computer or VR headset.</p>
+            </div>
+        </section>
+
+        <!-- Who your story reaches: text on the left, a photo slideshow on the right.
+             FIGURES: edit the number inside each <span data-stat-num> (type it with its "+" if you want one, like 5,000+). To remove a figure, delete its whole <li>.
+             A figure left as [NUMBER] is hidden by the little script under the row; if every figure is hidden, the row and the line under it disappear. -->
+        <section class="section htour-who htour-reach" id="who" aria-labelledby="who-title">
+            <div class="container htour-who__grid">
+                <div class="htour-who__text">
+                    <h2 id="who-title" class="reveal">Who your story reaches</h2>
+                    <p class="htour-who__lead reveal">From collectors to the diaspora.</p>
+                    <ul class="htour-reach__list reveal" role="list">
+                        <li><strong>Collectors and buyers</strong><span>See the work at scale, before the opening or long after it.</span></li>
+                        <li><strong>Fans and followers</strong><span>Walk through the exhibition from wherever they are.</span></li>
+                        <li><strong>People abroad</strong><span>Diaspora and friends who can&rsquo;t make it to the opening, but still want to see it.</span></li>
+                        <li><strong>Press and partners</strong><span>Get a feel for the show before they write about it or back it.</span></li>
+                        <li><strong>Students and teachers</strong><span>A museum visit without the trip.</span></li>
+                    </ul>
+                </div>
+                <div class="htour-who__slides reveal" data-who-slides role="group" aria-roledescription="slideshow" aria-label="Photos from the Timeless Frames exhibition">
+                    <img class="is-active" src="/images/web/timeless-frames-vr.webp" width="1200" height="1200" alt="A guest putting on a VR headset at the Timeless Frames exhibition" loading="lazy">
+                    <img src="/projects/timeless-frames/images/event-6.webp" width="1600" height="1200" alt="Ssenyonyi Derrick and Linda Evelyn Namulindwa posing in front of a wall of framed photographs" loading="lazy">
+                    <img src="/projects/timeless-frames/images/event-7.webp" width="1600" height="1200" alt="Two guests looking at framed photographs on a white wall" loading="lazy">
+                    <img src="/projects/timeless-frames/images/event-3.webp" width="1600" height="1200" alt="Actor Peter Odeke speaking into a microphone at the press conference, next to a framed aerial photo of a lake on an easel" loading="lazy">
+                    <img src="/projects/timeless-frames/images/event-4.webp" width="1600" height="1200" alt="Framed photographs leaning in front of people on a stage, on display for auction" loading="lazy">
+                    <img src="/projects/timeless-frames/images/event-5.webp" width="1600" height="1200" alt="A framed aerial photo of a lake island on a white wall, with smaller framed photos beside it" loading="lazy">
+                    <button class="hero-media-nav hero-media-nav--prev" type="button" data-slide-step="-1" aria-label="Previous photo">&lsaquo;</button>
+                    <button class="hero-media-nav hero-media-nav--next" type="button" data-slide-step="1" aria-label="Next photo">&rsaquo;</button>
+                </div>
+            </div>
+            <div class="container htour-reach__foot">
+                <ul class="htour-stats reveal" role="list" data-stats>
+                    <li class="htour-stat" data-stat><span class="htour-stat__num" data-stat-num>[NUMBER]+</span><span class="htour-stat__label">visitors</span></li>
+                    <li class="htour-stat" data-stat><span class="htour-stat__num" data-stat-num>[NUMBER]</span><span class="htour-stat__label">countries</span></li>
+                    <li class="htour-stat" data-stat><span class="htour-stat__num" data-stat-num>[NUMBER]</span><span class="htour-stat__label">events</span></li>
+                    <li class="htour-stat" data-stat><span class="htour-stat__num" data-stat-num>[NUMBER]+</span><span class="htour-stat__label">people tried it in VR</span></li>
+                </ul>
+                <p class="htour-stats__note reveal" data-stats-note>Since launch in September 2024.</p>
+                <script>
+                    /* hides any figure still left as [NUMBER]; hides the whole row (and its line) when none is left */
+                    (function () {
+                        var row = document.querySelector("[data-stats]");
+                        if (!row) return;
+                        var shown = 0;
+                        row.querySelectorAll("[data-stat]").forEach(function (item) {
+                            var num = item.querySelector("[data-stat-num]");
+                            if (!num || /\[NUMBER\]/i.test(num.textContent)) { item.hidden = true; } else { shown++; }
+                        });
+                        if (!shown) { row.hidden = true; var note = document.querySelector("[data-stats-note]"); if (note) note.hidden = true; }
+                    })();
+                </script>
             </div>
         </section>
 
@@ -220,11 +437,11 @@
              and data-caption (the caption shown when the picture is opened), and paste it in the list. Put the picture in /projects/timeless-frames/images/
              (the thumbnail is shown in the strip; data-full is the bigger version shown when it is opened, and can be the same file). The page numbers the
              photos and repeats the list for the endless loop by itself. -->
-        <section class="section htour-making" id="making" aria-labelledby="making-label">
+        <section class="section htour-making htour-launch" id="making" aria-labelledby="making-label">
             <div class="photo-band" role="group" aria-labelledby="making-label">
                 <header class="htour-making__head">
-                    <p class="eyebrow">The event</p>
-                    <h2 id="making-label">Shown at Kampala Serena Hotel</h2>
+                    <h2 id="making-label">The Timeless Frames exhibition</h2>
+                    <p class="htour-making__sub">Photos from the press conference and launch ceremony.</p>
                 </header>
                 <div class="photo-band__track">
                     <button class="photo-band__item" type="button"><img src="/projects/timeless-frames/images/event-1.webp" width="1600" height="1200" alt="An empty stage with a red floor, chairs and framed photos on easels, in front of the Timeless Frames backdrop" data-full="/projects/timeless-frames/images/event-1.webp" data-caption="The stage at the press conference, 6 September 2024" loading="lazy" draggable="false"></button>
@@ -234,10 +451,11 @@
                     <button class="photo-band__item" type="button"><img src="/projects/timeless-frames/images/event-5.webp" width="1600" height="1200" alt="A framed aerial photo of a lake island on a white wall, with smaller framed photos beside it" data-full="/projects/timeless-frames/images/event-5.webp" data-caption="One of the setups at the exhibition, 20 September 2024" loading="lazy" draggable="false"></button>
                     <button class="photo-band__item" type="button"><img src="/projects/timeless-frames/images/event-6.webp" width="1600" height="1200" alt="Ssenyonyi Derrick and Linda Evelyn Namulindwa posing in front of a wall of framed photographs" data-full="/projects/timeless-frames/images/event-6.webp" data-caption="Ssenyonyi Derrick and Linda Evelyn Namulindwa posing in front of the exhibition, 20 September 2024" loading="lazy" draggable="false"></button>
                     <button class="photo-band__item" type="button"><img src="/projects/timeless-frames/images/event-7.webp" width="1600" height="1200" alt="Two guests looking at framed photographs on a white wall" data-full="/projects/timeless-frames/images/event-7.webp" data-caption="Guests at the exhibition, 20 September 2024" loading="lazy" draggable="false"></button>
+                    <button class="photo-band__item" type="button"><img src="/images/web/timeless-frames-vr.webp" width="840" height="560" alt="A woman in a cream top fits a VR headset on a man in a navy suit, in front of the Timeless Frames photo exhibition banner" data-full="/images/web/timeless-frames-vr-full.webp" data-caption="A guest trying the virtual museum in VR, 2024" loading="lazy" draggable="false"></button>
+                    <button class="photo-band__item" type="button"><img src="/images/web/event-7f2a0334.webp" width="840" height="560" alt="A guest in a suit wearing a VR headset in front of the Timeless Frames banner" data-full="/images/web/event-7f2a0334-full.webp" data-caption="A guest trying the virtual museum in VR, 2024" loading="lazy" draggable="false"></button>
                 </div>
                 <button class="photo-band__arrow photo-band__arrow--prev" type="button" data-band-step="-1" aria-label="Scroll photos back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
                 <button class="photo-band__arrow photo-band__arrow--next" type="button" data-band-step="1" aria-label="Scroll photos forward"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-                <p class="htour-making__cta" data-copy-host data-copy-show-address data-copy-above>Want a gallery like this for your event? <a href="mailto:hello@ugaverse.com?subject=Virtual%20gallery%20enquiry">Tell us about it <span aria-hidden="true">&rarr;</span></a> <a href="https://drive.google.com/file/d/1mmjMjVGDOE9TUKqRwYT772DRJt7AkeXR/view?usp=sharing" target="_blank" rel="noopener noreferrer">View packages <span aria-hidden="true">&rarr;</span></a></p>
             </div>
 
             <dialog class="photo-lightbox" aria-label="Photo viewer">
@@ -250,69 +468,107 @@
             </dialog>
         </section>
 
-        <!-- Your reviews: on desktop the Google Form sits in the right column behind a cover (like the tour) and opens in place, scrolling inside its own box.
-             On phones and tablets "Leave a review" opens it in a full-screen pop-up instead. The form's address is in data-form-url.
-             This is the same form as the Buganda Palace tour page: the form should ask which tour the person explored. -->
-        <section class="section section--light htour-reviews" id="reviews" aria-labelledby="reviews-title">
-            <div class="container htour-reviews__grid">
-                <div class="htour-reviews__inner">
-                    <p class="eyebrow reveal">Your reviews</p>
-                    <h2 id="reviews-title" class="reveal">How was your visit?</h2>
-                    <p class="htour-reviews__lead reveal">To help us improve the tour, tell us what you liked, what confused you, or what broke. It only takes a minute!</p>
-                    <div class="htour-reviews__actions reveal">
-                        <a class="button button--large conversion-cta__button" href="mailto:hello@ugaverse.com?subject=Feedback%3A%20Timeless%20Frames%20tour" data-review-link data-no-copy>Leave a review</a>
-                        <a class="htour-reviews__link" href="/">Who made this tour?</a>
+        <!-- What yours could include: a framed call-to-action card, like the one on the Buganda Palace page -->
+        <section class="section hero htour-imagine" id="includes" aria-labelledby="includes-title">
+            <div class="container">
+                <div class="htour-imagine__card reveal">
+                    <p class="eyebrow">Your turn</p>
+                    <h2 id="includes-title">Imagine your work here.</h2>
+                    <p class="htour-imagine__text">Your artwork, your products or your next exhibition, in a space anyone can visit.</p>
+                    <div class="htour-imagine__actions">
+                        <a class="button button--yellow button--large" href="#start" data-preselect-create="Museum Essentials">Start a project</a>
+                        <a class="hero__link" href="/#essentials">See museum packages <span aria-hidden="true">&rarr;</span></a>
                     </div>
-                </div>
-
-                <div class="htour-reviews__box reveal" data-review-box data-form-url="https://docs.google.com/forms/d/e/1FAIpQLSf2a8q7CfvWQwCJaz3gXMOdy9HDr31oDg1_SkrL84KFp8_Rew/viewform?embedded=true">
-                    <div class="htour-reviews__frame">
-                        <iframe class="htour-reviews__iframe" data-review-form title="Review the Timeless Frames tour" frameborder="0" marginheight="0" marginwidth="0">Loading&hellip;</iframe>
-                        <div class="htour-poster htour-reviews__cover" data-review-cover>
-                            <img src="/projects/timeless-frames/images/form-poster.webp" width="780" height="780" alt="" loading="lazy">
-                            <span class="htour-poster__shade"></span>
-                            <div class="htour-poster__content">
-                                <button class="htour-start" type="button" data-review-open>
-                                    <span class="htour-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
-                                    <span class="htour-poster__title">Leave a review</span>
-                                </button>
-                                <p class="htour-reviews__cover-note">You do not have to leave your email, unless you want to!</p>
-                            </div>
-                        </div>
-                    </div>
-                    <p class="htour-fallback"><span>Form not loading?</span> <a href="https://docs.google.com/forms/d/e/1FAIpQLSf2a8q7CfvWQwCJaz3gXMOdy9HDr31oDg1_SkrL84KFp8_Rew/viewform" target="_blank" rel="noopener noreferrer" data-review-newwindow>Open in a new window <span aria-hidden="true">&#x2197;</span></a></p>
                 </div>
             </div>
         </section>
 
-        <!-- Phones and tablets: the same form in a full-screen pop-up -->
-        <dialog class="htour-review-dialog" data-review-dialog aria-label="Review the Timeless Frames tour">
-            <button class="htour-heritage__close" type="button" data-review-close aria-label="Close"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-            <p class="htour-review__note">You do not have to leave your email, unless you want to!</p>
-            <iframe class="htour-review__form" data-review-dialog-form title="Review the Timeless Frames tour" frameborder="0" marginheight="0" marginwidth="0">Loading&hellip;</iframe>
-            <p class="htour-fallback"><span>Form not loading?</span> <a href="https://docs.google.com/forms/d/e/1FAIpQLSf2a8q7CfvWQwCJaz3gXMOdy9HDr31oDg1_SkrL84KFp8_Rew/viewform" target="_blank" rel="noopener noreferrer">Open in a new window <span aria-hidden="true">&#x2197;</span></a></p>
-        </dialog>
-
-        <!-- Feedback, contact and share -->
-        <section class="community htour-contact" id="contact" aria-labelledby="contact-title">
-            <div class="container htour-contact__grid">
-                <div class="htour-contact__main reveal">
-                    <div class="community__text">
-                        <p class="eyebrow">Contact</p>
-                        <h2 id="contact-title">Questions or feedback?</h2>
-                        <p>Write to us and we will get back to you. You can also join our WhatsApp group to talk about XR and 360&deg; projects.</p>
-                    </div>
-                    <div class="htour-actions" data-copy-host data-copy-show-address>
-                        <a class="button button--yellow button--large" href="mailto:hello@ugaverse.com?subject=Timeless%20Frames%20tour">Email us</a>
-                        <a class="hero__link" href="https://chat.whatsapp.com/DdUujTqN3BM3EPWf0W3PRR" target="_blank" rel="noopener noreferrer">Join us on WhatsApp <span aria-hidden="true">&rarr;</span></a>
-                    </div>
+        <!-- Start a project: the same form as on the home page -->
+        <span id="reviews" aria-hidden="true"></span><span id="contact" aria-hidden="true"></span>
+        <section class="section section--light of-start" id="start">
+            <div class="container of-start__grid">
+                <div class="of-start__intro reveal">
+                    <h2>Start a project</h2>
+                    <p class="studio-lead">Share your idea in this form, and we&rsquo;ll reply within one working day.</p>
                 </div>
-                <div class="htour-share htour-contact__share reveal">
-                    <div class="htour-actions">
-                        <button class="button button--ghost" type="button" data-share-native>Share this tour</button>
-                        <button class="htour-share__copy" type="button" data-share-copy>Copy link</button>
+
+                <div class="of-formcard reveal" style="--d: 100ms">
+                    <form class="of-form" id="project-form" novalidate data-project-form data-subject-prefix="New project enquiry (Timeless Frames page)">
+                        <h3 class="of-form__title">Tell us about your project</h3>
+
+                        <div class="of-row">
+                            <div class="of-field"><label for="pf-name">Your name</label><input id="pf-name" name="name" type="text" autocomplete="name" required></div>
+                            <div class="of-field"><label for="pf-org">Organisation</label><input id="pf-org" name="organisation" type="text" autocomplete="organization"></div>
+                        </div>
+                        <div class="of-row">
+                            <div class="of-field"><label for="pf-email">Email</label><input id="pf-email" name="email" type="email" autocomplete="email" required></div>
+                            <div class="of-field"><label for="pf-wa">WhatsApp number <span class="of-opt">(optional)</span></label><input id="pf-wa" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="+256 ..."></div>
+                        </div>
+
+                        <fieldset class="of-field of-choices">
+                            <legend>What do you want to create?</legend>
+                            <label><input type="radio" name="create" value="Museum Essentials" checked><span>Museum Essentials</span></label>
+                            <label><input type="radio" name="create" value="Story Museum"><span>Story Museum</span></label>
+                            <label><input type="radio" name="create" value="360&deg; video tour"><span>360&deg; video tour</span></label>
+                            <label><input type="radio" name="create" value="Something else"><span>Something else</span></label>
+                            <label><input type="radio" name="create" value="Not sure"><span>Not sure</span></label>
+                        </fieldset>
+
+                        <div class="of-field">
+                            <label for="pf-occasion">Is it for an occasion? <span class="of-opt">(optional)</span></label>
+                            <input id="pf-occasion" name="occasion" type="text" placeholder="e.g. a launch, an anniversary, an exhibition">
+                        </div>
+
+                        <fieldset class="of-field of-choices">
+                            <legend>Where will people see it?</legend>
+                            <label><input type="radio" name="where" value="Website"><span>Website</span></label>
+                            <label><input type="radio" name="where" value="Events with headsets"><span>Events with headsets</span></label>
+                            <label><input type="radio" name="where" value="Both" checked><span>Both</span></label>
+                            <label><input type="radio" name="where" value="Not sure"><span>Not sure</span></label>
+                        </fieldset>
+
+                        <div class="of-field">
+                            <label for="pf-date">When do you need it?</label>
+                            <div class="of-when">
+                                <input id="pf-date" name="date_needed" type="date">
+                                <label class="of-check"><input type="checkbox" name="flexible" value="Yes" data-flexible><span>I am flexible</span></label>
+                            </div>
+                        </div>
+
+                        <div class="of-field">
+                            <label for="pf-budget">Budget</label>
+                            <select id="pf-budget" name="budget">
+                                <option>Not sure</option>
+                                <option>Under UGX 5M</option>
+                                <option>UGX 5M&ndash;10M</option>
+                                <option>UGX 10M&ndash;20M</option>
+                                <option>Over UGX 20M</option>
+                            </select>
+                        </div>
+
+                        <div class="of-field">
+                            <label for="pf-occasion-text">Tell us a little more <span class="of-opt">(optional)</span></label>
+                            <textarea id="pf-occasion-text" name="occasion_details" rows="3" maxlength="600"></textarea>
+                        </div>
+
+                        <div class="of-field"><label for="pf-heard">How did you hear about us? <span class="of-opt">(optional)</span></label><input id="pf-heard" name="heard_about" type="text"></div>
+
+                        <!-- spam trap: people never see this; bots fill it in -->
+                        <div class="of-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+
+                        <p class="of-error" role="alert" data-form-error hidden></p>
+                        <button class="button button--yellow button--large of-submit" type="submit">Send</button>
+                        <p class="of-fine">We only use this to reply to you.</p>
+                        <p class="of-fine of-fast">Need a faster reply? Email <a href="mailto:hello@ugaverse.com">hello@ugaverse.com</a> or WhatsApp <a href="https://wa.me/256790773275" target="_blank" rel="noopener noreferrer">+256 790 773 275</a>.</p>
+                    </form>
+
+                    <div class="of-thanks" data-form-thanks hidden tabindex="-1">
+                        <h3>Thank you!</h3>
+                        <p>We got your idea. We&rsquo;ll reply within one working day.</p>
+                        <p>Want to talk sooner?</p>
+                        <a class="button button--yellow button--large" data-booking-link href="https://wa.me/256790773275" target="_blank" rel="noopener noreferrer">Start a project</a>
+                        <!-- TODO (Ian): put your booking link in js/project-form.js (BOOKING_URL). Until then this button opens WhatsApp. -->
                     </div>
-                    <p class="htour-status" data-share-status role="status" aria-live="polite"></p>
                 </div>
             </div>
         </section>
@@ -322,45 +578,97 @@
         <div class="container site-footer__inner">
             <div class="site-footer__brand">
                 <a class="logo" href="/" aria-label="Ugaverse home">ugaverse</a>
-                <p>Immersive storytelling, made in Uganda</p>
+                <p class="site-footer__tagline">Tell your story. Share your work.</p>
+                <p class="site-footer__about">An immersive storytelling studio in Kampala, Uganda.</p>
             </div>
-            <nav class="site-footer__links" aria-label="Footer">
-                <a href="/">Ugaverse home</a>
-                <a href="#tour">The tour</a>
-                <a href="#about">Story</a>
-                <a href="#reviews">Feedback</a>
-                <a href="https://www.instagram.com/ssenyonyiderrick/" target="_blank" rel="noopener noreferrer">Ssenyonyi <span class="htour-nowrap">Derrick <span aria-hidden="true">&#x2197;</span></span></a>
-            </nav>
-            <div class="site-footer__contact">
+            <div class="site-footer__col">
+                <p class="site-footer__label">Explore</p>
+                <nav class="site-footer__links" aria-label="Footer">
+                    <a href="/#essentials">Museums</a>
+                    <a href="/#our-work">Our work</a>
+                    <a href="/#prices">Events &amp; more</a>
+                    <a href="/#about">About</a>
+                </nav>
+            </div>
+            <div class="site-footer__col site-footer__contact">
                 <p class="site-footer__label">Get in touch</p>
                 <div class="site-footer__mail" data-copy-host data-copy-show-address>
-                    <a class="site-footer__email" href="mailto:hello@ugaverse.com">Email: hello@ugaverse.com</a>
-                    <button class="site-footer__copy" type="button" data-copy-email="hello@ugaverse.com" aria-live="polite"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg><span data-copy-label>Copy</span></button>
+                    <a class="site-footer__email" href="mailto:hello@ugaverse.com">hello@ugaverse.com</a>
+                    <button class="site-footer__copy" type="button" data-copy-email="hello@ugaverse.com" aria-live="polite"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span class="sr-only" data-copy-label>Copy email address</span></button>
                 </div>
-                <a class="site-footer__whatsapp" href="https://chat.whatsapp.com/DdUujTqN3BM3EPWf0W3PRR" target="_blank" rel="noopener noreferrer">XR Creators Connect - WhatsApp</a>
-                <a href="https://linktr.ee/ugaverse" target="_blank" rel="noopener noreferrer">Learn more</a>
+                <a class="site-footer__wa" href="https://wa.me/256790773275" target="_blank" rel="noopener noreferrer">WhatsApp +256 790 773 275</a>
+                <ul class="about__social site-footer__social" role="list">
+                    <li><a href="https://www.linkedin.com/company/ugaverse-studios/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M8 10.5V16M8 7.8h.01M12 16v-5.5M12 12.8c0-1.4 1-2.3 2.3-2.3s2.2.9 2.2 2.3V16"/></svg></a></li>
+                    <li><a href="https://instagram.com/ugaverse.studios" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg></a></li>
+                </ul>
             </div>
-            <div class="htour-footer-small">
-                <p>All photographs in the gallery are by <a href="https://www.instagram.com/ssenyonyiderrick/" target="_blank" rel="noopener noreferrer">Ssenyonyi Derrick</a>. The virtual gallery was made by Ugaverse Studios.</p>
-                <p class="site-footer__legal">© <span data-current-year>2026</span> Ugaverse. All rights reserved. Made in 2024.</p>
+            <p class="site-footer__tour">About this museum: Photos by <a href="https://www.instagram.com/ssenyonyiderrick/" target="_blank" rel="noopener noreferrer">Ssenyonyi Derrick</a> &middot; Made in 2024 &middot; <a href="mailto:hello@ugaverse.com?subject=Feedback%3A%20Timeless%20Frames">Send feedback</a></p>
+            <div class="site-footer__bottom">
+                <p class="site-footer__community">Are you a creator? <a href="https://chat.whatsapp.com/DdUujTqN3BM3EPWf0W3PRR" target="_blank" rel="noopener noreferrer">Join our XR community on WhatsApp <span aria-hidden="true">&rarr;</span></a></p>
+                <p class="site-footer__legal">&copy; <span data-current-year>2026</span> Ugaverse Studios</p>
             </div>
         </div>
     </footer>
 
-    <!-- The tour popup. It sits at the end of the page (no transformed or clipped ancestor) so it can cover everything. The game's iframe
+    <!-- The museum popup. It sits at the end of the page (no transformed or clipped ancestor) so it can cover everything. The game's iframe
          is created inside .htour-window only when Play is pressed, and removed when the popup closes. -->
-    <div class="htour-modal" data-tour-modal role="dialog" aria-modal="true" aria-label="TOUR: Timeless Frames Photo Exhibition" hidden>
+    <div class="htour-modal" data-tour-modal role="dialog" aria-modal="true" aria-label="Timeless Frames: a virtual museum" hidden>
         <div class="htour-backdrop" data-tour-backdrop></div>
         <div class="htour-window" data-tour-window>
             <div class="htour-loading" data-tour-loading role="status">
                 <span class="htour-loading__spinner" aria-hidden="true"></span>
-                <p class="htour-loading__title">Loading the tour&hellip;</p>
+                <p class="htour-loading__title">Loading the museum&hellip;</p>
                 <p class="htour-loading__note">Please wait. This can take a few seconds.</p>
             </div>
         </div>
-        <button class="htour-close" type="button" data-tour-close aria-label="Close the tour" title="Close">
+        <button class="htour-close" type="button" data-tour-close aria-label="Close the museum" title="Close">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
     </div>
+
+    <!-- Start a project pop-up: a short form that opens when a "Start a project" button is pressed while the full form is still far below -->
+    <dialog class="rf-contact pl bk" data-subject-prefix="New project enquiry (Timeless Frames page, pop-up)" data-default-interest="Museum Essentials" aria-labelledby="bk-title">
+        <button class="rf-contact__close" type="button" data-booking-close aria-label="Close"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <form class="pl__form" data-booking-form novalidate>
+            <p class="eyebrow">Start a project</p>
+            <h2 id="bk-title">Tell us about your project.</h2>
+            <p class="bk__lead">Share your idea in this form, and we&rsquo;ll reply within one working day.</p>
+            <div class="pl__field"><label for="bk-name">Name</label><input id="bk-name" name="name" type="text" autocomplete="name" required></div>
+            <div class="pl__field"><label for="bk-email">Email</label><input id="bk-email" name="email" type="email" autocomplete="email" required></div>
+            <div class="pl__field"><label for="bk-org">Organisation <span class="pl__opt">(optional)</span></label><input id="bk-org" name="organisation" type="text" autocomplete="organization"></div>
+            <div class="pl__field">
+                <label for="bk-interest">What you&rsquo;re interested in</label>
+                <select id="bk-interest" name="interest">
+                    <option>Museum Essentials</option>
+                    <option>Story Museum</option>
+                    <option>360&deg; video tour</option>
+                    <option>VR for events</option>
+                    <option>Headset rental</option>
+                    <option>Something else</option>
+                    <option>Not sure</option>
+                </select>
+            </div>
+            <div class="pl__field">
+                <label for="bk-date">When do you need it?</label>
+                <div class="bk__when">
+                    <input id="bk-date" name="date_needed" type="date">
+                    <label class="bk__flex"><input type="checkbox" name="flexible" value="Yes" data-booking-flexible><span>I am flexible</span></label>
+                </div>
+            </div>
+            <div class="pl__field"><label for="bk-message">Message <span class="pl__opt">(optional)</span></label><textarea id="bk-message" name="message" rows="3" maxlength="600"></textarea></div>
+            <div class="of-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+            <p class="of-error" role="alert" data-booking-error hidden></p>
+            <button class="button button--yellow button--large rf-contact__button" type="submit">Send</button>
+            <p class="rf-contact__note">We only use this to reply to you.</p>
+            <p class="rf-contact__note bk__fast">Need a faster reply? Email <a href="mailto:hello@ugaverse.com">hello@ugaverse.com</a> or WhatsApp <a href="https://wa.me/256790773275" target="_blank" rel="noopener noreferrer">+256 790 773 275</a>.</p>
+        </form>
+        <div class="pl__thanks" data-booking-thanks hidden tabindex="-1">
+            <p class="eyebrow">Thank you</p>
+            <h2>We got your message.</h2>
+            <p class="rf-contact__copy">We&rsquo;ll reply within one working day.</p>
+            <button class="button button--yellow button--large rf-contact__button" type="button" data-booking-close>Close</button>
+        </div>
+    </dialog>
+    <script src="/js/booking-popup.js?v=20261221a" defer></script>
 </body>
 </html>

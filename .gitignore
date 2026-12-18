@@ -31,3 +31,5 @@ backups/
 *.swp
 *.swo
 __pycache__/
+.vercel
+.env*

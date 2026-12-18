@@ -1,0 +1,240 @@
+/* Book a call pop-up (the small form that opens over the page), for the project pages.
+   These rules are copied from css/refresh.css and css/offer.css, where the home page already gets them; the pop-up looks the same. */
+
+/* from css/refresh.css */
+.rf-contact{
+    width: min(92vw, 26rem);
+    padding: var(--space-8);
+    border: 3px solid var(--yellow);
+    border-radius: var(--radius-md);
+    background: var(--blue-night);
+    box-shadow: 0.625rem 0.625rem 0 rgba(242, 196, 15, 0.28);
+    color: var(--white);
+}
+
+.rf-contact::backdrop{
+    background: rgba(11, 23, 52, 0.75);
+}
+
+.rf-contact h2{
+    margin: 0 0 var(--space-3);
+    font-size: 1.75rem;
+}
+
+.rf-contact__copy{
+    margin: 0 0 var(--space-6);
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.rf-contact__button{
+    display: flex;
+    width: 100%;
+    margin-bottom: var(--space-3);
+    justify-content: center;
+    text-align: center;
+}
+
+.rf-contact__note{
+    margin: var(--space-4) 0 0;
+    font-size: var(--text-sm);
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.rf-contact__note a{
+    color: var(--yellow);
+    font-weight: 700;
+}
+
+.rf-contact__close{
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border: 0;
+    background: none;
+    color: var(--white);
+    cursor: pointer;
+}
+
+/* from css/offer.css */
+.pl__field{
+    margin-bottom: var(--space-3);
+}
+
+.pl__field label{
+    display: block;
+    margin-bottom: var(--space-1);
+    font-weight: 700;
+}
+
+.pl__opt{
+    font-weight: 400;
+    opacity: 0.8;
+}
+
+.pl__field input{
+    width: 100%;
+    padding: var(--space-3);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--white);
+    font: inherit;
+}
+
+.pl__field input[aria-invalid]{
+    border-color: var(--yellow);
+}
+
+.pl .of-error{
+    margin: 0 0 var(--space-3);
+}
+
+.pl .eyebrow{
+    margin-bottom: var(--space-2);
+}
+
+.bk .pl__field select,
+.bk .pl__field textarea{
+    width: 100%;
+    padding: var(--space-3);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: var(--radius-sm);
+    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--white);
+    font: inherit;
+}
+
+.bk .pl__field select option{
+    background: var(--blue-night);
+    color: var(--white);
+}
+
+.bk .pl__field textarea{
+    resize: vertical;
+}
+
+.bk__when{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+}
+
+.bk__when input[type="date"]{
+    flex: 1 1 10rem;
+    width: auto;
+    color-scheme: dark;
+}
+
+.bk .bk__flex{
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    margin: 0;
+    font-weight: 400;
+}
+
+.bk .bk__flex input{
+    width: auto;
+}
+
+.rf-contact.bk{
+    width: min(92vw, 30rem);
+    max-height: 92svh;
+    overflow-y: auto;
+}
+
+.bk__lead{
+    margin: 0 0 var(--space-4);
+    font-size: var(--text-sm);
+    opacity: 0.85;
+}
+
+.rf-contact.bk{
+    background: var(--white);
+    color: var(--text);
+}
+
+.bk .eyebrow{
+    color: var(--blue-outline);
+}
+
+.bk h2{
+    color: var(--blue);
+}
+
+.bk .rf-contact__close{
+    color: var(--blue-night);
+}
+
+.bk .pl__field label{
+    color: var(--text);
+}
+
+.bk .pl__opt{
+    opacity: 0.7;
+}
+
+.bk .pl__field input,
+.bk .pl__field select,
+.bk .pl__field textarea{
+    border: 2px solid rgba(21, 43, 102, 0.35);
+    background-color: var(--white);
+    color: var(--text);
+    font-size: 1rem;
+}
+
+.bk .pl__field select option{
+    background: var(--white);
+    color: var(--text);
+}
+
+.bk .pl__field input:focus-visible,
+.bk .pl__field select:focus-visible,
+.bk .pl__field textarea:focus-visible{
+    outline: 3px solid var(--yellow);
+    outline-offset: 2px;
+    border-color: var(--blue);
+}
+
+.bk .pl__field input[aria-invalid]{
+    border-color: #b3261e;
+}
+
+.bk__when input[type="date"]{
+    color-scheme: light;
+}
+
+.bk .of-error{
+    color: #b3261e;
+}
+
+.bk .rf-contact__note,
+.bk .rf-contact__copy,
+.bk .bk__lead{
+    color: var(--text);
+}
+
+.bk .pl__thanks h2,
+.bk .pl__thanks .eyebrow{
+    color: var(--blue);
+}
+
+.bk .of-error{
+    color: #7a1610;
+}
+
+.bk .pl__thanks .eyebrow{
+    color: var(--blue-outline);
+}
+
+.of-fast, .bk__fast{ margin-top: var(--space-2); }
+
+.of-fast a, .bk__fast a{ color: var(--blue-outline); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; opacity: 1; }
+
+.bk .bk__lead{ line-height: 1.7; }

@@ -61,7 +61,7 @@
 
         fillStrip(strip);
 
-        const SLOW = 0.12;   // 12% of normal speed while hovering
+        const SLOW = strip.hasAttribute("data-strip-pause") ? 0 : 0.12;   // 12% of normal speed while hovering (a strip with data-strip-pause stops completely)
         const EASE = 0.08;   // how quickly the speed changes (per frame)
 
         let target = 1;

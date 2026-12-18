@@ -13,7 +13,7 @@
 (function () {
     const GAME_URL = "https://buganda-palace-tour.vercel.app";
     const GAME_ORIGIN = new URL(GAME_URL).origin;
-    const GAME_TITLE = "TOUR: The Buganda Palace of Mengo";
+    const GAME_TITLE = "The Buganda Palace of Mengo: virtual museum (realistic 3D)";
 
     const root = document.documentElement;
     const modal = document.querySelector("[data-tour-modal]");
@@ -609,7 +609,7 @@
 
     // ---- Share ----
     const pageUrl = window.location.href.split("#")[0];
-    const pageText = GAME_TITLE + ": an Enju Heritage tour";
+    const pageText = GAME_TITLE + ": an Enju Heritage virtual museum";
     const status = document.querySelector("[data-share-status]");
     const nativeShare = document.querySelector("[data-share-native]");
     const copyLink = document.querySelector("[data-share-copy]");

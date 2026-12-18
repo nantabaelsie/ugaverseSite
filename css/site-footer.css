@@ -1,0 +1,135 @@
+/* The home page footer (brand, Explore, Get in touch, bottom bar, pattern). Copied from css/studio.css and css/offer.css so project pages can use the same footer without loading those files. If you change the footer there, change it here too. */
+
+/* ---------- Footer titles: the "Get in touch" heading in yellow, the section links in bold ---------- */
+
+.site-footer__contact .site-footer__label {
+    color: var(--yellow);
+    font-family: var(--font-label);
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.site-footer__links a {
+    font-weight: 700;
+}
+
+
+.site-footer__community {
+    margin: var(--space-3) 0 0;
+    font-size: var(--text-sm);
+    opacity: 0.85;
+}
+
+.site-footer__community a {
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+
+/* Footer: the same subtle pattern, strongest at the very bottom of the page and fading out upwards */
+.site-footer {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.site-footer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url("../images/pattern-negative.png");
+    background-size: 900px 506px;
+    background-position: center bottom;
+    opacity: 0.45;
+    -webkit-mask-image: linear-gradient(to top, #000 0, rgba(0, 0, 0, 0.55) 25%, transparent 70%);
+    mask-image: linear-gradient(to top, #000 0, rgba(0, 0, 0, 0.55) 25%, transparent 70%);
+}
+
+/* ---------- Footer redesign: brand, Explore, Get in touch, and a thin bottom bar ---------- */
+.site-footer .site-footer__label {
+    margin: 0 0 var(--space-4);
+    color: var(--yellow);
+    font-family: var(--font-label);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.site-footer__brand .site-footer__tagline {
+    margin-top: var(--space-4);
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: var(--lh-heading);
+}
+
+.site-footer__brand .site-footer__about {
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
+}
+
+/* the Get in touch column keeps its label inside the column, so the old column rule does not collapse its spacing */
+.site-footer__contact {
+    gap: var(--space-3);
+}
+
+.site-footer__contact .site-footer__label {
+    margin-bottom: var(--space-1);
+}
+
+.site-footer__contact .site-footer__wa {
+    font-weight: 700;
+    text-underline-offset: 4px;
+}
+
+/* the copy button is just a small icon now */
+.site-footer__copy {
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+}
+
+/* thin line, then the community line on the left and the copyright on the right */
+.site-footer .site-footer__bottom {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-6);
+    margin-top: var(--space-4);
+    padding-top: var(--space-6);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.site-footer .site-footer__bottom p {
+    margin: 0;
+    max-width: none;
+    font-size: var(--text-sm);
+    opacity: 1;
+}
+
+.site-footer .site-footer__community a {
+    color: var(--white);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.site-footer .site-footer__community a:hover,
+.site-footer .site-footer__community a:focus-visible {
+    color: var(--yellow);
+}
+
+/* phones: the bottom bar items stack and are centred */
+@media (max-width: 47.999rem) {
+    .site-footer .site-footer__bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}

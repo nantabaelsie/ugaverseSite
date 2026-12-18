@@ -1,0 +1,3224 @@
+/* Ugaverse offers page pieces: hero contact line, offers table, add-ons, showroom placeholder,
+   the project form, and the small "Other services" section. Uses the site's existing colours, fonts and spacing. */
+
+/* ---------- Hero ---------- */
+
+.rf-copy__contact {
+    margin: var(--space-4) 0 0;
+    font-size: var(--text-sm);
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.rf-copy__contact a {
+    color: var(--white);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.rf-copy__contact a:hover {
+    color: var(--yellow-soft);
+}
+
+.rf-copy__title {
+    max-width: 18ch;
+}
+
+.rf-copy__sub {
+    max-width: 38rem;
+}
+
+/* the main button is longer now, so let the row wrap on small phones */
+.rf-copy .studio-hero__actions {
+    flex-wrap: wrap;
+}
+
+/* ---------- Offers (on the blue) ---------- */
+
+.of-who {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0 0 var(--space-8);
+    padding: 0;
+    list-style: none;
+}
+
+.of-who li {
+    padding: var(--space-3) var(--space-4);
+    border-left: 4px solid var(--yellow);
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    line-height: var(--lh-ui);
+}
+
+.of-who strong {
+    color: var(--yellow);
+}
+
+.of-table-wrap {
+    margin: 0;
+}
+
+.of-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: var(--text);
+    background: var(--white);
+    border: 3px solid var(--yellow);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: 0.625rem 0.625rem 0 rgba(242, 196, 15, 0.28);
+}
+
+.of-table th,
+.of-table td {
+    padding: var(--space-4) var(--space-6);
+    text-align: left;
+    vertical-align: top;
+    line-height: var(--lh-ui);
+}
+
+.of-table thead th {
+    background: var(--blue-dark);
+    color: var(--white);
+    font-family: var(--font-label);
+    font-size: var(--text-sm);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.of-table tbody th {
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    line-height: var(--lh-heading);
+    color: var(--blue);
+}
+
+.of-table tbody tr + tr > * {
+    border-top: 2px solid rgba(21, 43, 102, 0.12);
+}
+
+.of-price {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.of-final {
+    margin: var(--space-6) 0 var(--space-8);
+    font-size: var(--text-lead);
+    font-weight: 700;
+}
+
+.of-link {
+    display: inline-block;
+    margin-left: var(--space-3);
+    color: var(--yellow);
+    text-underline-offset: 4px;
+}
+
+.of-link:hover {
+    color: var(--yellow-soft);
+}
+
+.of-pair {
+    display: grid;
+    gap: var(--space-6);
+}
+
+.of-box {
+    padding: var(--space-6);
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.of-box h3 {
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-h3);
+    color: var(--yellow);
+}
+
+.of-list {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    line-height: var(--lh-body);
+}
+
+.of-ask {
+    display: inline-block;
+    padding: 0 var(--space-2);
+    border-radius: 999px;
+    background: var(--yellow);
+    color: var(--blue-dark);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+@media (min-width: 40rem) {
+    .of-who {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 64rem) {
+    .of-pair {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* phones: each row of the table becomes a card, labelled from data-label */
+@media (max-width: 47.999rem) {
+    .of-table,
+    .of-table tbody,
+    .of-table tr,
+    .of-table th,
+    .of-table td {
+        display: block;
+    }
+
+    .of-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+    }
+
+    .of-table {
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+        overflow: visible;
+    }
+
+    .of-table tbody tr {
+        margin-bottom: var(--space-6);
+        background: var(--white);
+        border: 3px solid var(--yellow);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        box-shadow: 0.5rem 0.5rem 0 rgba(242, 196, 15, 0.28);
+    }
+
+    .of-table tbody tr + tr > * {
+        border-top: 0;
+    }
+
+    .of-table tbody th {
+        padding: var(--space-4) var(--space-4) var(--space-2);
+    }
+
+    .of-table td {
+        padding: var(--space-2) var(--space-4);
+    }
+
+    .of-table td:last-child {
+        padding-bottom: var(--space-4);
+    }
+
+    .of-table td::before {
+        content: attr(data-label);
+        display: block;
+        font-family: var(--font-label);
+        font-size: 0.75rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--blue-outline);
+    }
+}
+
+/* ---------- Showroom placeholder card ---------- */
+
+.of-soon {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 1800 / 1170;
+    background: linear-gradient(135deg, var(--blue) 0%, var(--blue-outline) 100%);
+    color: var(--white);
+    font-family: var(--font-label);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.work-card--soon {
+    cursor: default;
+}
+
+.work-card--soon:hover {
+    transform: none;
+}
+
+.work-card__go--soon {
+    opacity: 0.75;
+}
+
+/* ---------- Project form ---------- */
+
+.of-start__grid {
+    display: grid;
+    gap: var(--space-8);
+    align-items: start;
+}
+
+.of-note {
+    margin: var(--space-6) 0 var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border-left: 4px solid var(--yellow);
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.of-contact {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-weight: 700;
+}
+
+.of-contact a {
+    color: var(--blue);
+    text-underline-offset: 4px;
+}
+
+.of-formcard {
+    padding: var(--space-6);
+    background: var(--white);
+    border: 3px solid var(--blue);
+    border-radius: var(--radius-md);
+    box-shadow: 0.625rem 0.625rem 0 rgba(21, 43, 102, 0.2);
+    color: var(--text);
+}
+
+.of-form__title,
+.of-thanks h3 {
+    margin: 0 0 var(--space-6);
+    font-size: var(--text-h3);
+    color: var(--blue);
+}
+
+.of-row {
+    display: grid;
+    gap: 0 var(--space-4);
+}
+
+.of-field {
+    display: block;
+    margin: 0 0 var(--space-4);
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+
+.of-field label,
+.of-field legend {
+    display: block;
+    margin: 0 0 var(--space-2);
+    padding: 0;
+    font-weight: 700;
+    font-size: var(--text-base);
+}
+
+.of-opt {
+    font-weight: 400;
+    opacity: 0.7;
+}
+
+.of-sub {
+    margin-top: var(--space-3) !important;
+}
+
+.of-form input[type="text"],
+.of-form input[type="email"],
+.of-form input[type="tel"],
+.of-form input[type="date"],
+.of-form select,
+.of-form textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: var(--space-3) var(--space-4);
+    border: 2px solid rgba(21, 43, 102, 0.35);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    color: var(--text);
+    font: inherit;
+    font-size: 1rem; /* 16px or more stops phones zooming in on focus */
+}
+
+.of-form textarea {
+    resize: vertical;
+}
+
+.of-form input:focus-visible,
+.of-form select:focus-visible,
+.of-form textarea:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 2px;
+    border-color: var(--blue);
+}
+
+.of-form [aria-invalid="true"] {
+    border-color: #b3261e;
+}
+
+.of-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.of-choices legend {
+    width: 100%;
+}
+
+.of-choices label {
+    position: relative;
+    margin: 0;
+    font-weight: 400;
+}
+
+.of-choices input {
+    position: absolute;
+    opacity: 0;
+}
+
+.of-choices span {
+    display: inline-block;
+    padding: var(--space-2) var(--space-4);
+    border: 2px solid rgba(21, 43, 102, 0.35);
+    border-radius: 999px;
+    cursor: pointer;
+    line-height: var(--lh-ui);
+}
+
+.of-choices input:checked + span {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: var(--white);
+}
+
+.of-choices input:focus-visible + span {
+    outline: 3px solid var(--yellow);
+    outline-offset: 2px;
+}
+
+.of-when {
+    display: grid;
+    gap: var(--space-3);
+}
+
+.of-when input[type="date"]:disabled {
+    opacity: 0.5;
+}
+
+.of-field .of-check {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+    font-weight: 400;
+}
+
+.of-check input {
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: var(--blue);
+}
+
+.of-hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.of-error {
+    margin: 0 0 var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-sm);
+    background: #fde8e6;
+    color: #7a1610;
+    font-weight: 700;
+}
+
+.of-submit {
+    width: 100%;
+}
+
+.of-submit[disabled] {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.of-fine {
+    margin: var(--space-3) 0 0;
+    font-size: var(--text-sm);
+    opacity: 0.75;
+    text-align: center;
+}
+
+.of-thanks p {
+    margin: 0 0 var(--space-4);
+    font-size: var(--text-lead);
+    line-height: var(--lh-body);
+}
+
+@media (min-width: 40rem) {
+    .of-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .of-when {
+        grid-template-columns: minmax(0, 14rem) auto;
+        align-items: center;
+    }
+
+    .of-formcard {
+        padding: var(--space-8);
+    }
+}
+
+@media (min-width: 64rem) {
+    .of-start__grid {
+        grid-template-columns: 5fr 7fr;
+        gap: var(--space-12);
+    }
+
+    .of-start__intro {
+        position: sticky;
+        top: var(--space-24);
+    }
+}
+
+/* ---------- Other services (small) ---------- */
+
+.of-more {
+    padding-block: var(--space-12);
+}
+
+.of-more .studio-head {
+    margin-bottom: var(--space-6);
+}
+
+.of-more__list {
+    display: grid;
+    gap: var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.of-more__list li {
+    padding-top: var(--space-4);
+    border-top: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.of-more__list h3 {
+    margin: 0 0 var(--space-2);
+    font-size: 1.25rem;
+    color: var(--yellow);
+}
+
+.of-more__list p {
+    margin: 0 0 var(--space-3);
+    line-height: var(--lh-ui);
+}
+
+.of-more__link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--white);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+}
+
+.of-more__link:hover {
+    color: var(--yellow-soft);
+}
+
+@media (min-width: 40rem) {
+    .of-more__list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 64rem) {
+    .of-more__list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ---------- Case study page ---------- */
+
+.cs-wrap {
+    max-width: 46rem;
+}
+
+.cs-meta {
+    display: grid;
+    gap: var(--space-3);
+    margin: var(--space-6) 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cs-meta li {
+    padding: var(--space-3) var(--space-4);
+    border-left: 4px solid var(--yellow);
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.cs-meta strong {
+    display: block;
+    font-size: var(--text-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--blue-outline);
+}
+
+.cs-block {
+    margin-bottom: var(--space-12);
+}
+
+.cs-block h2 {
+    margin: 0 0 var(--space-4);
+}
+
+.cs-block p,
+.cs-block li {
+    line-height: var(--lh-body);
+}
+
+.cs-list {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0 0 var(--space-4);
+    padding-left: var(--space-6);
+}
+
+.cs-figure {
+    margin: 0 0 var(--space-12);
+}
+
+.cs-figure img {
+    width: 100%;
+    height: auto;
+    border: 3px solid var(--yellow);
+    border-radius: var(--radius-md);
+}
+
+.cs-figure figcaption {
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
+    opacity: 0.8;
+}
+
+/* a gap for you to fill: shown clearly on the page until it is replaced */
+.cs-todo {
+    padding: 0 var(--space-2);
+    border: 2px dashed #b3261e;
+    border-radius: var(--radius-sm);
+    background: #fff4d6;
+    color: #5a3d00;
+    font-weight: 700;
+}
+
+.cs-stats {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0 0 var(--space-4);
+    padding: 0;
+    list-style: none;
+}
+
+.cs-stats li {
+    padding: var(--space-4);
+    border: 2px solid var(--blue);
+    border-radius: var(--radius-md);
+    background: var(--white);
+}
+
+@media (min-width: 40rem) {
+    .cs-stats {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* small fixes: body font on the hero contact line, bold labels in lists */
+.rf-copy__contact {
+    font-family: var(--font-body);
+}
+
+.of-list strong,
+.of-more__list strong,
+.cs-list strong {
+    font-weight: 700;
+}
+
+.of-list strong {
+    color: var(--yellow-soft);
+}
+
+/* ---------- Offer sections: Virtual Museum, Virtual Showroom, and the add-ons / packages block ---------- */
+
+.ox__top {
+    display: grid;
+    gap: var(--space-8);
+    align-items: center;
+}
+
+.ox__text h2 {
+    margin-bottom: var(--space-4);
+}
+
+.ox__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    margin: var(--space-6) 0;
+    font-weight: 700;
+}
+
+.ox__facts span {
+    padding: var(--space-1) var(--space-3);
+    border: 2px solid currentColor;
+    border-radius: 999px;
+    font-size: var(--text-sm);
+}
+
+.ox__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-6);
+}
+
+.ox__figure {
+    display: block;
+    overflow: hidden;
+    border: 3px solid var(--blue-night);
+    border-radius: var(--radius-md);
+    background: var(--blue-night);
+    box-shadow: 0.625rem 0.625rem 0 rgba(11, 23, 52, 0.55);
+    color: var(--white);
+    text-decoration: none;
+}
+
+.ox__figure img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform 600ms ease;
+}
+
+.ox__figure:hover img {
+    transform: scale(1.04);
+}
+
+.ox__figure {
+    position: relative;
+}
+
+.ox__caption {
+    display: block;
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--text-sm);
+}
+
+.ox__steps-title {
+    margin: var(--space-12) 0 var(--space-6);
+    font-size: var(--text-h3);
+}
+
+.ox__steps {
+    display: grid;
+    gap: var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ox__steps li {
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.07);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.ox__steps img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.ox__steps h4 {
+    margin: var(--space-4) var(--space-4) var(--space-2);
+    font-size: 1.125rem;
+    color: var(--yellow);
+}
+
+.ox__steps p {
+    margin: 0 var(--space-4) var(--space-4);
+    font-size: var(--text-sm);
+}
+
+/* on the light section: dark link and dark pills */
+.of-link--dark {
+    margin-left: 0;
+    color: var(--blue);
+    font-weight: 700;
+}
+
+.of-link--dark:hover {
+    color: var(--blue-night);
+}
+
+.section--light .of-who li {
+    background: rgba(255, 255, 255, 0.7);
+    border-color: var(--blue-night);
+    color: var(--text);
+}
+
+.of-final--dark {
+    color: var(--blue-night);
+}
+
+/* Museum or showroom? */
+.ox-compare {
+    overflow-x: auto;
+    border: 3px solid var(--blue-night);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    box-shadow: 0.625rem 0.625rem 0 var(--blue-night);
+    color: var(--text);
+}
+
+.ox-compare__table {
+    width: 100%;
+    min-width: 32rem;
+    border-collapse: collapse;
+}
+
+.ox-compare__table th,
+.ox-compare__table td {
+    padding: var(--space-3) var(--space-4);
+    text-align: left;
+    vertical-align: top;
+}
+
+.ox-compare__table thead th {
+    background: var(--blue-night);
+    color: var(--yellow);
+}
+
+.ox-compare__table tbody th {
+    width: 22%;
+    color: var(--blue);
+}
+
+.ox-compare__table tbody tr + tr > * {
+    border-top: 1px solid rgba(11, 23, 52, 0.15);
+}
+
+.ox-compare__table a {
+    color: var(--blue);
+    font-weight: 700;
+}
+
+/* add-ons block */
+.of-box p {
+    margin: 0 0 var(--space-3);
+}
+
+.ox__packages {
+    margin-top: var(--space-12);
+    padding: var(--space-8);
+    border: 3px solid var(--yellow);
+    border-radius: var(--radius-md);
+    text-align: center;
+}
+
+.ox__packages h3 {
+    margin: 0 0 var(--space-2);
+}
+
+.ox__packages p {
+    margin: 0 0 var(--space-6);
+}
+
+.ox__packages .ox__actions {
+    justify-content: center;
+}
+
+@media (min-width: 40rem) {
+    .ox__steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 64rem) {
+    .ox__top {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-12);
+    }
+
+    .ox__top--flip .ox__figure {
+        order: -1;
+    }
+
+    .ox__steps {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .of-pair--three {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ---------- Offer sections, tighter: shorter photos, smaller gaps ---------- */
+
+.ox {
+    padding-block: var(--space-12);
+}
+
+.ox__top {
+    gap: var(--space-6);
+}
+
+.ox__figure img {
+    aspect-ratio: 16 / 10;
+    max-height: 22rem;
+}
+
+.ox__facts {
+    margin: var(--space-4) 0;
+}
+
+.ox .of-who {
+    gap: var(--space-2);
+    margin-bottom: 0;
+}
+
+.ox__steps-title {
+    margin: var(--space-8) 0 var(--space-4);
+}
+
+.ox__steps {
+    gap: var(--space-4);
+}
+
+.ox__steps img {
+    aspect-ratio: 16 / 9;
+}
+
+.ox__steps h4 {
+    margin: var(--space-3) var(--space-3) var(--space-1);
+    font-size: 1rem;
+}
+
+.ox__steps p {
+    margin: 0 var(--space-3) var(--space-3);
+}
+
+/* phones: each step is a short row, picture on the left */
+@media (max-width: 39.999rem) {
+    .ox__steps li {
+        display: grid;
+        grid-template-columns: 6.5rem 1fr;
+        column-gap: var(--space-3);
+        align-items: center;
+    }
+
+    .ox__steps img {
+        grid-row: 1 / 3;
+        height: 100%;
+        aspect-ratio: 1;
+    }
+
+    .ox__steps h4,
+    .ox__steps p {
+        margin-inline: 0 var(--space-3);
+    }
+
+    .ox__steps h4 {
+        align-self: end;
+    }
+
+    .ox__steps p {
+        align-self: start;
+    }
+}
+
+.ox-compare__table th,
+.ox-compare__table td {
+    padding: var(--space-2) var(--space-3);
+}
+
+.ox__packages {
+    margin-top: var(--space-8);
+    padding: var(--space-6);
+}
+
+.of-pair--three .of-box {
+    padding: var(--space-4) var(--space-6);
+}
+
+/* ---------- Homepage update, December 2026 ---------- */
+
+/* the short "problem" section after the hero: two centred lines */
+.ox-problem {
+    text-align: center;
+}
+
+.ox-problem__big {
+    max-width: 40rem;
+    margin: 0 auto var(--space-6);
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.25rem);
+    line-height: var(--lh-heading);
+}
+
+.ox-problem__answer {
+    max-width: 40rem;
+    margin: 0 auto;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.25rem);
+    line-height: var(--lh-heading);
+    color: var(--yellow);
+}
+
+.ox__small {
+    margin: var(--space-4) 0 0;
+    font-size: var(--text-sm);
+    opacity: 0.85;
+}
+
+.of-more__price {
+    margin: 0 0 var(--space-2);
+    color: var(--yellow);
+    font-weight: 700;
+}
+
+/* "How it works": its own section on solid navy (no purple glow), a small landscape photo beside the text, two by two on desktop */
+.ox-how {
+    background: var(--blue-night);
+}
+
+.ox-how .studio-head {
+    margin-bottom: var(--space-6);
+}
+
+.ox-how .ox__steps {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    margin: 0;
+}
+
+@media (min-width: 48rem) {
+    .ox-how .ox__steps {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-6);
+    }
+}
+
+.ox-how .ox__steps li {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-4);
+    align-items: start;
+    padding: var(--space-3);
+}
+
+.ox-how .ox__steps img {
+    grid-row: 1 / 3;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+}
+
+.ox-how .ox__steps h3 {
+    align-self: end;
+    margin: 0 0 var(--space-1);
+    font-size: 1.0625rem;
+    color: var(--yellow);
+}
+
+.ox-how .ox__steps p {
+    align-self: start;
+    margin: 0;
+    font-size: var(--text-sm);
+}
+
+@media (min-width: 64rem) {
+    .ox-how .ox__steps li {
+        grid-template-columns: 11rem 1fr;
+    }
+}
+
+/* the three "More you can add" cards must never push the page wider than the phone */
+.of-box {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Homepage update, three offers, event prices, price list card ---------- */
+
+.ox__text > p:not(.studio-lead):not(.ox__facts):not(.eyebrow) {
+    margin: var(--space-3) 0 0;
+}
+
+.ox__text h2 {
+    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.125rem);
+}
+
+.ox figure.ox__figure {
+    margin: 0;
+}
+
+.ox__close {
+    margin-top: var(--space-8);
+    text-align: center;
+}
+
+.ox__close-line {
+    max-width: 36rem;
+    margin: 0 auto var(--space-4);
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1rem + 1vw, 1.625rem);
+    line-height: var(--lh-heading);
+}
+
+.ox__small--center {
+    margin-top: var(--space-4);
+    text-align: center;
+}
+
+.ox__close .of-link {
+    margin-left: var(--space-1);
+}
+
+/* Event and rental prices */
+.px__grid {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.px__card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: var(--space-4) var(--space-6);
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.px__card h3 {
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-h3);
+    color: var(--yellow);
+}
+
+.px__list {
+    display: grid;
+    gap: var(--space-1);
+    margin: 0 0 var(--space-4);
+    padding: 0;
+    list-style: none;
+}
+
+.px__list a {
+    color: var(--white);
+    font-weight: 700;
+}
+
+.px__price {
+    margin: auto 0 var(--space-2);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.px__book {
+    color: var(--yellow);
+    font-weight: 700;
+}
+
+@media (min-width: 40rem) {
+    .px__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 64rem) {
+    .px__grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Price list card: fields on the dark card */
+.pl__field {
+    margin-bottom: var(--space-3);
+}
+
+.pl__field label {
+    display: block;
+    margin-bottom: var(--space-1);
+    font-weight: 700;
+}
+
+.pl__opt {
+    font-weight: 400;
+    opacity: 0.8;
+}
+
+.pl__field input {
+    width: 100%;
+    padding: var(--space-3);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--white);
+    font: inherit;
+}
+
+.pl__field input[aria-invalid] {
+    border-color: var(--yellow);
+}
+
+.pl .of-error {
+    margin: 0 0 var(--space-3);
+}
+
+.pl .eyebrow {
+    margin-bottom: var(--space-2);
+}
+
+/* the short section after the hero: two large lines, one smaller line, lots of space */
+.ox-problem.section {
+    padding-block: var(--space-24);
+}
+
+.ox-problem__big {
+    margin-bottom: var(--space-2);
+}
+
+.ox-problem__answer {
+    margin-bottom: var(--space-8);
+}
+
+.ox-problem__small {
+    max-width: 36rem;
+    margin: 0 auto;
+    font-family: var(--font-body);
+    font-size: var(--text-lead);
+    line-height: var(--lh-body);
+    color: rgba(255, 255, 255, 0.92);
+}
+
+/* ---------- Our work: three cards. Phones: museum, showroom, events. Desktop: showroom, museum, events.
+   Each card has a dark-blue header strip (the card border colour, like the hero overlay) with its label in yellow; the text part is white. ---------- */
+
+.ow.section {
+    padding-top: 0;
+}
+
+.ow__grid {
+    display: grid;
+    gap: var(--space-8);
+    margin-top: var(--space-4);
+}
+
+.ow__card--museum {
+    order: -1;
+}
+
+.ow__card .work-card__media {
+    aspect-ratio: 3 / 2;
+}
+
+.ow__label {
+    margin: 0;
+    padding: var(--space-3) var(--space-6);
+    background: var(--blue-night);
+    color: var(--yellow);
+    font-family: var(--font-label);
+    font-size: 0.9375rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+@media (min-width: 40rem) and (max-width: 63.999rem) {
+    .ow__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ow__card--museum {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (min-width: 64rem) {
+    .ow__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: stretch;
+        gap: var(--space-6);
+    }
+
+    .ow__card--museum {
+        order: 0;
+    }
+}
+
+/* Our work: card labels a bit bigger and centred */
+.ow__label {
+    padding: var(--space-4) var(--space-6);
+    font-size: 1.25rem;
+    letter-spacing: 0.14em;
+    text-align: center;
+}
+
+/* ---------- "Includes" ribbon under the Virtual museums section: full-width soft sky blue, dark blue text and icons ---------- */
+
+.ox-includes {
+    padding-block: var(--space-8);
+    border-block: 3px solid var(--blue-night);
+    background: #c2e5ff;
+    color: var(--blue-night);
+}
+
+.ox-includes__title {
+    margin: 0 0 var(--space-6);
+    font-size: var(--text-h3);
+    text-align: center;
+    color: var(--blue-night);
+}
+
+.ox-includes__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6) var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ox-includes__list li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    text-align: center;
+    font-weight: 700;
+    line-height: var(--lh-ui);
+}
+
+.ox-includes__list svg {
+    flex: none;
+    box-sizing: content-box;
+    padding: var(--space-3);
+    border-radius: 50%;
+    background: var(--blue-night);
+    color: var(--yellow);
+}
+
+@media (min-width: 64rem) {
+    .ox-includes__list {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: var(--space-4);
+    }
+}
+
+/* Our work cards: no project title; a bigger two-line description, an "Example:" link, and a call to action inside the card.
+   The whole card is clickable through the call to action (a stretched link); the example link sits above it. */
+.ow__card {
+    position: relative;
+}
+
+.ow__card .ow__text {
+    font-size: 1.1875rem;
+    line-height: 1.4;
+}
+
+.ow .ow__example {
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
+}
+
+.ow__example a {
+    position: relative;
+    z-index: 1;
+    color: var(--blue-outline);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+.ow__go::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.ow__card:focus-within {
+    outline: 3px solid var(--yellow);
+    outline-offset: 4px;
+}
+
+/* narrower laptops: a touch smaller so the description stays within two lines */
+@media (min-width: 64rem) and (max-width: 75rem) {
+    .ow__card .ow__text {
+        font-size: 1rem;
+    }
+
+    .ow__grid {
+        gap: var(--space-4);
+    }
+
+    .ow__card .work-card__body {
+        padding-inline: var(--space-3);
+    }
+
+    .ow__label {
+        padding-inline: var(--space-3);
+        font-size: 1.0625rem;
+    }
+}
+
+/* Our work cards: the label (Virtual Showroom, Virtual Museum, Events) sits above the description, like a title, in place of the dark strip */
+.ow__card .ow__label {
+    margin: 0;
+    padding: 0;
+    background: none;
+    color: var(--blue);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    letter-spacing: normal;
+    text-align: left;
+    text-transform: none;
+}
+
+/* Our work cards, overlay version: the label and description sit at the bottom of the photo, over a dark-blue fade, so they stand out.
+   (Before this change the label and text were in the white area below the photo.) */
+.ow__card .work-card__media {
+    aspect-ratio: 4 / 3;
+}
+
+.ow__over {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: var(--space-12) var(--space-6) var(--space-4);
+    background: linear-gradient(to top, rgba(11, 23, 52, 0.95) 0%, rgba(11, 23, 52, 0.85) 45%, rgba(11, 23, 52, 0) 100%);
+    color: var(--white);
+}
+
+.ow__card .ow__over .ow__label {
+    margin-bottom: var(--space-1);
+    color: var(--yellow);
+    text-shadow: 0 1px 6px rgba(11, 23, 52, 0.8);
+}
+
+.ow__card .ow__over .ow__text {
+    margin: 0;
+    color: var(--white);
+    text-shadow: 0 1px 6px rgba(11, 23, 52, 0.8);
+}
+
+.ow__card .work-card__body {
+    padding-top: var(--space-4);
+}
+
+@media (min-width: 64rem) and (max-width: 75rem) {
+    .ow__over {
+        padding-inline: var(--space-3);
+    }
+}
+
+/* Title only on the photo; the description is back in the white part */
+.ow__over {
+    padding-top: var(--space-8);
+}
+
+.ow__card .ow__over .ow__label {
+    margin-bottom: 0;
+    color: var(--yellow);
+}
+
+.ow__card .work-card__body {
+    padding-top: var(--space-6);
+}
+
+.ow__card .ow__text {
+    color: var(--text);
+    text-shadow: none;
+}
+
+/* titles on the photo: bigger on computer screens */
+@media (min-width: 64rem) {
+    .ow__card .ow__over .ow__label {
+        font-size: 1.75rem;
+    }
+}
+
+@media (min-width: 64rem) and (max-width: 75rem) {
+    .ow__card .ow__over .ow__label {
+        font-size: 1.5rem;
+    }
+}
+
+/* ---------- Our work: three projects in two columns (photo | words) on the blue background, no cards ---------- */
+
+.wk.section {
+    padding-block: var(--space-12);
+}
+
+.wk__list {
+    display: grid;
+    gap: var(--space-8);
+    margin-top: var(--space-4);
+}
+
+.wk__row {
+    display: grid;
+    gap: var(--space-4);
+    align-items: center;
+    color: var(--white);
+    text-decoration: none;
+}
+
+.wk__pic {
+    margin: 0;
+    overflow: hidden;
+    border: 3px solid var(--blue-night);
+    border-radius: var(--radius-md);
+    background: var(--blue-night);
+    box-shadow: 0.5rem 0.5rem 0 rgba(11, 23, 52, 0.55);
+}
+
+.wk__pic img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    transition: transform 600ms ease;
+}
+
+.wk__row:hover .wk__pic img {
+    transform: scale(1.04);
+}
+
+.wk__text h3 {
+    margin: 0 0 var(--space-2);
+    font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2rem);
+    color: var(--white);
+}
+
+.wk__text p {
+    margin: 0;
+    font-size: var(--text-lead);
+}
+
+.wk__go {
+    display: inline-block;
+    margin-top: var(--space-3);
+    color: var(--yellow);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+}
+
+.wk__row:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 6px;
+}
+
+@media (min-width: 48rem) {
+    .wk__list {
+        gap: var(--space-6);
+    }
+
+    .wk__row {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        gap: var(--space-8);
+    }
+
+    .wk__pic img {
+        aspect-ratio: 16 / 9;
+    }
+}
+
+/* the Robinah photo is square: keep the woman and the tower in the 3:2 crop */
+.ow__img--robinah {
+    object-position: 50% 42%;
+}
+
+/* Our work: two columns, one project in each (photo on top, words under it) */
+.wk__list {
+    max-width: 62rem;
+    margin-inline: auto;
+}
+
+.wk__row {
+    align-items: start;
+    align-content: start;
+}
+
+@media (min-width: 48rem) {
+    .wk__list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-8);
+    }
+
+    .wk__row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-4);
+    }
+
+    .wk__pic img {
+        aspect-ratio: 3 / 2;
+    }
+}
+
+/* ---------- Only the link text is clickable (service cards and Our work). Clear styling, 44px tap area, hover on the link itself ---------- */
+
+/* the cards themselves are no longer links: no lift or photo zoom on hover */
+.ow__card:hover,
+.ow__card:hover .work-card__media img {
+    transform: none;
+}
+
+.ow__card:hover {
+    box-shadow: 0.625rem 0.625rem 0 var(--blue-night);
+}
+
+.ow__go::after {
+    content: none;
+}
+
+.ow__card:focus-within {
+    outline: none;
+}
+
+.wk__row:hover .wk__pic img {
+    transform: none;
+}
+
+.wk__row:focus-visible {
+    outline: none;
+}
+
+/* the links: bold, underlined, at least 44px high */
+.ow__go,
+.wk__go,
+.ow__example a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+    transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+
+.ow__go {
+    margin-top: auto;
+    padding-top: 0;
+    color: var(--blue-outline);
+}
+
+.wk__go {
+    margin-top: var(--space-1);
+    color: var(--yellow);
+}
+
+.ow__go span,
+.wk__go span {
+    display: inline-block;
+    margin-left: 0.35em;
+    transition: transform 180ms ease;
+}
+
+.ow__go:hover,
+.ow__go:focus-visible {
+    color: var(--blue-night);
+    text-decoration-color: var(--yellow);
+}
+
+.wk__go:hover,
+.wk__go:focus-visible {
+    color: var(--white);
+    text-decoration-color: var(--yellow);
+}
+
+.ow__go:hover span,
+.wk__go:hover span {
+    transform: translateX(5px);
+}
+
+.ow__go:focus-visible,
+.wk__go:focus-visible,
+.ow__example a:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.ow__example a {
+    font-weight: 400;
+}
+
+.ow__example a:hover {
+    color: var(--blue-night);
+}
+
+.ow__go span,
+.wk__go span {
+    text-decoration: none;
+}
+
+/* offer sections: the photos are not links any more, so no zoom on hover; the one in-page link ("See event prices") gets a 44px tap area */
+.ox__figure:hover img {
+    transform: none;
+}
+
+.ox__actions .rf-copy__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+}
+
+/* care line inside each package, the note under the packages, and the single Realistic 3D card */
+.ox__care {
+    margin: 0 0 var(--space-4);
+    font-weight: 700;
+}
+
+.ox__packages-note {
+    max-width: 40rem;
+    margin: var(--space-8) auto 0;
+    text-align: center;
+    font-weight: 700;
+}
+
+.of-pair--single {
+    max-width: 40rem;
+    margin-inline: auto;
+}
+
+.of-pair.of-pair--single {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+/* Our work: more space between the two columns */
+@media (min-width: 48rem) {
+    .wk__list {
+        column-gap: var(--space-16);
+    }
+}
+
+/* Our work: a more spacious section */
+.wk.section {
+    padding-block: var(--space-24);
+}
+
+.wk__list {
+    max-width: 72rem;
+    margin-top: var(--space-12);
+}
+
+.wk__text h3 {
+    margin-bottom: var(--space-3);
+}
+
+.wk__go {
+    margin-top: var(--space-3);
+}
+
+@media (min-width: 48rem) {
+    .wk__list {
+        column-gap: var(--space-24);
+    }
+
+    .wk__row {
+        gap: var(--space-6);
+    }
+}
+
+@media (max-width: 47.999rem) {
+    .wk__list {
+        gap: var(--space-12);
+    }
+}
+
+/* Our work: the photo is a link too (to the same page as "Visit") */
+.wk__piclink {
+    display: block;
+    cursor: pointer;
+}
+
+.wk__piclink:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: -3px;
+}
+
+.wk__row:hover .wk__pic img,
+.wk__piclink:hover img {
+    transform: scale(1.04);
+}
+
+/* Our work: spacious inside, but not a big gap to the sections above and below it */
+.wk.section {
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-12);
+}
+
+.wk__list {
+    margin-top: var(--space-8);
+}
+
+/* Our work: the "Visit" links are now yellow buttons under each project */
+.wk__cta {
+    margin-top: var(--space-4);
+}
+
+/* Offer sections (museums, showrooms): big headline, muted audience line, price line, button, and a centred note under the "Includes" ribbon */
+.ox__text h2.ox__headline {
+    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+    font-weight: 800;
+    line-height: var(--lh-heading);
+}
+
+.ox__audience {
+    margin: 0 0 var(--space-4);
+    font-size: var(--text-sm);
+    opacity: 0.75;
+}
+
+.ox__priceline {
+    margin: 0 0 var(--space-6);
+    font-weight: 700;
+    font-size: 1.1875rem;
+}
+
+/* Offer sections: one layout for both. Centred headline on top, then a photo next to a card (price, "Includes" bullets, button), then one muted line */
+.ox-offer__head {
+    max-width: 44rem;
+    margin: 0 auto var(--space-8);
+    text-align: center;
+}
+
+.ox-offer__head .ox__audience {
+    margin: 0;
+}
+
+.ox-offer .ox__top {
+    gap: var(--space-8);
+}
+
+.ox-offer__card {
+    padding: var(--space-6);
+    border: 3px solid var(--blue-night);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    box-shadow: 0.625rem 0.625rem 0 rgba(11, 23, 52, 0.55);
+}
+
+.ox-offer__card .ox__priceline {
+    margin: 0 0 var(--space-4);
+    padding-bottom: var(--space-4);
+    border-bottom: 2px solid #c2e5ff;
+    font-size: 1.3125rem;
+}
+
+.ox-offer__includes-title {
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-h3);
+}
+
+.ox-offer__list {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0 0 var(--space-6);
+    padding: 0;
+    list-style: none;
+}
+
+.ox-offer__list li {
+    position: relative;
+    padding-left: 2rem;
+    font-weight: 600;
+    line-height: var(--lh-ui);
+}
+
+.ox-offer__list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.1em;
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 50%;
+    background: var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b1734' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center / 70% no-repeat;
+}
+
+.ox-offer + .ox-offer {
+    border-top: 3px solid var(--blue-night);
+}
+
+.ox-offer__note {
+    margin: var(--space-8) 0 0;
+    text-align: center;
+    font-size: var(--text-sm);
+    opacity: 0.75;
+}
+
+@media (min-width: 48rem) {
+    .ox-offer .ox__top {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: var(--space-12);
+    }
+
+    .ox-offer__card {
+        padding: var(--space-8);
+    }
+}
+
+/* photo first (above the card on phones, left of it on wide screens) */
+.ox-offer .ox__figure {
+    order: -1;
+}
+
+/* Offer card: dark blue, like the cards on the Buganda Palace tour page */
+.ox-offer__card {
+    border-color: var(--blue-night);
+    background: var(--blue-night);
+    color: var(--white);
+}
+
+.ox-offer__card .ox__priceline {
+    border-bottom-color: rgba(255, 255, 255, 0.25);
+    color: var(--yellow);
+}
+
+.ox-offer__includes-title {
+    color: var(--white);
+}
+
+.ox-offer__card .button--yellow:focus-visible {
+    outline-color: var(--white);
+}
+
+/* Offer card: the site's normal blue, not the darkest navy */
+.ox-offer__card {
+    background: var(--blue);
+}
+
+/* turnaround time: always on its own line under the price, smaller and muted */
+.ox__time {
+    display: block;
+    margin-top: var(--space-1);
+    font-size: var(--text-sm);
+    font-weight: 400;
+    color: var(--white);
+    opacity: 0.75;
+}
+
+/* the line between the two offer sections: thinner and soft blue instead of dark navy */
+.ox-offer + .ox-offer {
+    border-top: 1px solid rgba(21, 43, 102, 0.18);
+}
+
+/* photo captions that are links (museum and showroom examples) */
+.ox__caption a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--yellow);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+}
+
+.ox__caption a:hover,
+.ox__caption a:focus-visible {
+    color: var(--white);
+}
+
+.ox__caption a:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* caption: white description, with the yellow "Visit project" link following it on the same line (it wraps naturally on narrow screens) */
+.ox__caption-text {
+    color: var(--white);
+}
+
+.ox-offer .ox__caption a {
+    display: inline;
+    min-height: 0;
+    margin-left: var(--space-2);
+    white-space: nowrap;
+}
+
+/* the "final quote" line sits right above each offer button: small and muted */
+.ox-offer__quote {
+    margin: calc(var(--space-2) * -1) 0 var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--white);
+    opacity: 0.75;
+}
+
+/* "We will send it to you by email": small and muted, right above the price list button */
+.ox__packages .ox__packages-hint {
+    margin: var(--space-3) 0 var(--space-3);
+    opacity: 0.7;
+}
+
+/* ---------- How it works: vertical timeline with pictures ---------- */
+.hw__steps {
+    position: relative;
+    display: grid;
+    gap: var(--space-12);
+    margin: var(--space-8) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* the line: down the left on phones */
+.hw__steps::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 1.125rem;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.hw__step {
+    position: relative;
+    display: grid;
+    gap: var(--space-4);
+    padding-left: 3.5rem;
+}
+
+.hw__img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    background: var(--blue);
+}
+
+.hw__text h3 {
+    margin: 0 0 var(--space-2);
+    font-weight: 800;
+}
+
+.hw__text p {
+    margin: 0;
+    opacity: 0.85;
+}
+
+/* the numbered circle sits on the line */
+.hw__num {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 2px solid var(--yellow);
+    border-radius: 50%;
+    background: var(--blue-night);
+    color: var(--yellow);
+    font-weight: 800;
+    line-height: 1;
+}
+
+/* wide screens: the line runs down the centre and the steps alternate */
+@media (min-width: 48rem) {
+    .hw__steps {
+        gap: var(--space-16);
+    }
+
+    .hw__steps::before {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .hw__step {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        column-gap: var(--space-16);
+        padding-left: 0;
+    }
+
+    .hw__img {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .hw__text {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .hw__step:nth-child(even) .hw__img {
+        grid-column: 2;
+    }
+
+    .hw__step:nth-child(even) .hw__text {
+        grid-column: 1;
+        text-align: right;
+    }
+
+    .hw__num {
+        top: 50%;
+        left: 50%;
+        width: 2.75rem;
+        height: 2.75rem;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* How it works: smaller pictures, about as tall as the text beside them, sitting close to the line */
+.hw__img {
+    max-width: 18rem;
+}
+
+@media (min-width: 48rem) {
+    .hw__steps {
+        gap: var(--space-12);
+    }
+
+    .hw__step {
+        column-gap: var(--space-12);
+    }
+
+    .hw__img {
+        width: 16rem;
+        max-width: 100%;
+        justify-self: end;
+    }
+
+    .hw__step:nth-child(even) .hw__img {
+        justify-self: start;
+    }
+}
+
+/* How it works: wide, short pictures (16:9) instead of tall ones */
+.hw__img {
+    aspect-ratio: 16 / 9;
+}
+
+/* How it works: on wide screens each picture is exactly as tall as the text beside it (never taller) */
+.hw__pic {
+    position: relative;
+    width: 100%;
+    max-width: 18rem;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.hw__pic .hw__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    aspect-ratio: auto;
+}
+
+@media (min-width: 48rem) {
+    .hw__step {
+        align-items: stretch;
+    }
+
+    .hw__pic {
+        grid-column: 1;
+        grid-row: 1;
+        width: 16rem;
+        max-width: 100%;
+        aspect-ratio: auto;
+        justify-self: end;
+    }
+
+    .hw__step:nth-child(even) .hw__pic {
+        grid-column: 2;
+        justify-self: start;
+    }
+
+    .hw__text {
+        align-self: center;
+    }
+}
+
+/* How it works: small square pictures, all the same size, next to the line */
+.hw__pic {
+    width: 7.5rem;
+    max-width: none;
+    aspect-ratio: 1 / 1;
+}
+
+@media (min-width: 48rem) {
+    .hw__step {
+        align-items: center;
+    }
+
+    .hw__pic {
+        width: 9rem;
+        aspect-ratio: 1 / 1;
+    }
+}
+
+/* How it works (wide screens): room between the line and the pictures and text on both sides */
+@media (min-width: 48rem) {
+    .hw__step {
+        column-gap: var(--space-24);
+    }
+}
+
+/* How it works: bigger text, in a narrower box so the sentences wrap tighter */
+.hw__text {
+    max-width: 22rem;
+}
+
+.hw__text h3 {
+    font-size: clamp(1.5rem, 1.25rem + 1vw, 1.875rem);
+}
+
+.hw__text p {
+    font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem);
+    line-height: 1.5;
+}
+
+@media (min-width: 48rem) {
+    .hw__step:nth-child(even) .hw__text {
+        justify-self: end;
+    }
+}
+
+/* How it works: descriptions wrap onto two lines, not three (a slightly smaller size and a wider box) */
+.hw__text {
+    max-width: 28rem;
+}
+
+.hw__text p {
+    font-size: 1rem;
+    line-height: 1.45;
+    text-wrap: balance;
+}
+
+@media (min-width: 48rem) and (max-width: 63.999rem) {
+    .hw__step {
+        column-gap: var(--space-12);
+    }
+}
+
+@media (min-width: 64rem) {
+    .hw__text p {
+        font-size: 1.125rem;
+    }
+}
+
+/* space between the "final quote" line and the button: one size on every screen (set on the button row, because a more specific rule resets the line's own margin) */
+.ox-offer__quote + .ox__actions {
+    margin-top: var(--space-4);
+}
+
+/* the event details use the same small gold-outlined pills as the Buganda Palace tour page */
+.ox__chips {
+    margin: var(--space-6) 0;
+}
+
+/* ---------- Why a virtual space? Dark section, two columns of four points, small icons on the left ---------- */
+.wy {
+    background: var(--blue-night);
+    color: var(--white);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.wy .eyebrow {
+    color: var(--yellow);
+}
+
+.wy h2 {
+    color: var(--white);
+}
+
+.wy__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    max-width: 60rem;
+    margin: var(--space-12) auto 0;
+    padding: 0;
+    list-style: none;
+}
+
+.wy__item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-4);
+}
+
+.wy__item svg {
+    flex: none;
+    margin-top: 0.15rem;
+    color: var(--yellow);
+}
+
+.wy__item h3 {
+    margin: 0 0 var(--space-1);
+    font-weight: 800;
+}
+
+.wy__item p {
+    margin: 0;
+    opacity: 0.85;
+}
+
+.wy__more {
+    margin: var(--space-12) 0 0;
+    text-align: center;
+}
+
+.wy__more a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--yellow);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+}
+
+.wy__more a:hover,
+.wy__more a:focus-visible {
+    color: var(--white);
+}
+
+.wy__more a:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* tablets and up: two columns, points 1 to 4 on the left and 5 to 8 on the right */
+@media (min-width: 48rem) {
+    .wy__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(4, auto);
+        grid-auto-flow: column;
+        gap: var(--space-8) var(--space-16);
+    }
+}
+
+/* a thin outline around the whole list: both columns on wide screens, the stacked list on smaller ones */
+.wy__grid {
+    padding: var(--space-6);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: var(--radius-md);
+}
+
+@media (min-width: 48rem) {
+    .wy__grid {
+        padding: var(--space-8) var(--space-12);
+    }
+}
+
+/* same look as the event pills: thin gold outline and a faint see-through fill */
+.wy__grid {
+    border-color: rgba(var(--c-gold, 242, 196, 15), 0.5);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* a subtle African-style pattern (zigzags, dots and triangles, like bark cloth and woven bands), a little darker than the section blue.
+   It is drawn inline as a tiny vector, so it adds no image download. It shows only at the left and right edges (and a little at the top and bottom) and fades out towards the inside. */
+.wy {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.wy::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none' stroke='%23030a1c' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M0 10 8 2 16 10 24 2 32 10 40 2 48 10 56 2 64 10'/%3E%3Cpath d='M0 20 8 12 16 20 24 12 32 20 40 12 48 20 56 12 64 20'/%3E%3Cpath d='M0 62 16 42 32 62 48 42 64 62'/%3E%3Cpath d='M8 62 16 52 24 62M40 62 48 52 56 62'/%3E%3Ccircle cx='8' cy='32' r='2' fill='%23030a1c'/%3E%3Ccircle cx='24' cy='32' r='2' fill='%23030a1c'/%3E%3Ccircle cx='40' cy='32' r='2' fill='%23030a1c'/%3E%3Ccircle cx='56' cy='32' r='2' fill='%23030a1c'/%3E%3C/svg%3E");
+    background-size: 64px 64px;
+    -webkit-mask-image: linear-gradient(to right, #000 0, transparent 22%, transparent 78%, #000 100%), linear-gradient(to bottom, #000 0, transparent 22%, transparent 78%, #000 100%);
+    mask-image: linear-gradient(to right, #000 0, transparent 22%, transparent 78%, #000 100%), linear-gradient(to bottom, #000 0, transparent 22%, transparent 78%, #000 100%);
+}
+
+/* bigger pattern (it repeats less) and a larger clear middle, so the pattern is only seen close to the edges */
+.wy::before {
+    background-size: 176px 176px;
+    -webkit-mask-image: linear-gradient(to right, #000 0, transparent 17%, transparent 83%, #000 100%), linear-gradient(to bottom, #000 0, transparent 17%, transparent 83%, #000 100%);
+    mask-image: linear-gradient(to right, #000 0, transparent 17%, transparent 83%, #000 100%), linear-gradient(to bottom, #000 0, transparent 17%, transparent 83%, #000 100%);
+}
+
+/* thicker lines with more room between the rows of the pattern */
+.wy::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='80' viewBox='0 0 64 80' fill='none' stroke='%23030a1c' stroke-width='3.2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M0 12 8 4 16 12 24 4 32 12 40 4 48 12 56 4 64 12'/%3E%3Cpath d='M0 30 8 22 16 30 24 22 32 30 40 22 48 30 56 22 64 30'/%3E%3Ccircle cx='8' cy='44' r='3' fill='%23030a1c'/%3E%3Ccircle cx='24' cy='44' r='3' fill='%23030a1c'/%3E%3Ccircle cx='40' cy='44' r='3' fill='%23030a1c'/%3E%3Ccircle cx='56' cy='44' r='3' fill='%23030a1c'/%3E%3Cpath d='M0 76 16 56 32 76 48 56 64 76'/%3E%3C/svg%3E");
+    background-size: 176px 220px;
+}
+
+/* a still larger clear middle: the pattern is only seen close to the edges */
+.wy::before {
+    -webkit-mask-image: linear-gradient(to right, #000 0, transparent 12%, transparent 88%, #000 100%), linear-gradient(to bottom, #000 0, transparent 14%, transparent 86%, #000 100%);
+    mask-image: linear-gradient(to right, #000 0, transparent 12%, transparent 88%, #000 100%), linear-gradient(to bottom, #000 0, transparent 14%, transparent 86%, #000 100%);
+}
+
+/* more see-through pattern */
+.wy::before {
+    opacity: 0.55;
+}
+
+/* the pattern is now the hand-cut block pattern, in negative: its shapes are drawn in a darker blue on the section blue (a small PNG, about 140 KB) */
+.wy::before {
+    background-image: url("../images/pattern-negative.png");
+    background-size: 900px 506px;
+    opacity: 0.5;
+}
+
+/* bigger pattern, and a smaller fade zone: the pattern reaches further in before it fades out */
+.wy::before {
+    background-size: 1500px 844px;
+    -webkit-mask-image: linear-gradient(to right, #000 0, transparent 22%, transparent 78%, #000 100%), linear-gradient(to bottom, #000 0, transparent 24%, transparent 76%, #000 100%);
+    mask-image: linear-gradient(to right, #000 0, transparent 22%, transparent 78%, #000 100%), linear-gradient(to bottom, #000 0, transparent 24%, transparent 76%, #000 100%);
+}
+
+/* fade zone a bit bigger again: the pattern fades out sooner, so the plain middle is larger */
+.wy::before {
+    -webkit-mask-image: linear-gradient(to right, #000 0, transparent 16%, transparent 84%, #000 100%), linear-gradient(to bottom, #000 0, transparent 18%, transparent 82%, #000 100%);
+    mask-image: linear-gradient(to right, #000 0, transparent 16%, transparent 84%, #000 100%), linear-gradient(to bottom, #000 0, transparent 18%, transparent 82%, #000 100%);
+}
+
+/* ---------- Hero: the same subtle pattern on top of the blue overlay. It fades out quickly, so it stays clear of the words.
+   Phones and tablets (photo on top, words below): a smaller pattern along the bottom edge only.
+   Desktop (photo fading sideways into the blue): the pattern sits in the empty strip on the left, before the text. ---------- */
+.rf-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("../images/pattern-negative.png");
+    background-size: 520px 293px;
+    opacity: 0.4;
+    -webkit-mask-image: linear-gradient(to top, #000 0, transparent 12%);
+    mask-image: linear-gradient(to top, #000 0, transparent 12%);
+}
+
+@media (min-width: 64rem) {
+    .rf-hero::after {
+        background-size: 900px 506px;
+        -webkit-mask-image: linear-gradient(to right, #000 0, transparent max(6rem, calc((100% - 72rem) / 2)));
+        mask-image: linear-gradient(to right, #000 0, transparent max(6rem, calc((100% - 72rem) / 2)));
+    }
+}
+
+/* desktop hero: a more subtle pattern, with a softer, more gradual fade */
+@media (min-width: 64rem) {
+    .rf-hero::after {
+        opacity: 0.25;
+        -webkit-mask-image: linear-gradient(to right, #000 0, rgba(0, 0, 0, 0.55) calc(max(6rem, (100% - 72rem) / 2) * 0.4), rgba(0, 0, 0, 0.2) calc(max(6rem, (100% - 72rem) / 2) * 0.7), transparent max(6rem, calc((100% - 72rem) / 2)));
+        mask-image: linear-gradient(to right, #000 0, rgba(0, 0, 0, 0.55) calc(max(6rem, (100% - 72rem) / 2) * 0.4), rgba(0, 0, 0, 0.2) calc(max(6rem, (100% - 72rem) / 2) * 0.7), transparent max(6rem, calc((100% - 72rem) / 2)));
+    }
+}
+
+/* desktop hero: the pattern also curves a little way along the top from the top-left corner, fading out well above the heading */
+@media (min-width: 64rem) {
+    .rf-hero::after {
+        -webkit-mask-image:
+            radial-gradient(ellipse 26rem 8rem at 0 0, #000 0, rgba(0, 0, 0, 0.45) 45%, transparent 100%),
+            linear-gradient(to right, #000 0, rgba(0, 0, 0, 0.55) calc(max(6rem, (100% - 72rem) / 2) * 0.4), rgba(0, 0, 0, 0.2) calc(max(6rem, (100% - 72rem) / 2) * 0.7), transparent max(6rem, calc((100% - 72rem) / 2)));
+        mask-image:
+            radial-gradient(ellipse 26rem 8rem at 0 0, #000 0, rgba(0, 0, 0, 0.45) 45%, transparent 100%),
+            linear-gradient(to right, #000 0, rgba(0, 0, 0, 0.55) calc(max(6rem, (100% - 72rem) / 2) * 0.4), rgba(0, 0, 0, 0.2) calc(max(6rem, (100% - 72rem) / 2) * 0.7), transparent max(6rem, calc((100% - 72rem) / 2)));
+    }
+}
+
+/* desktop hero: the pattern a little more visible */
+@media (min-width: 64rem) {
+    .rf-hero::after {
+        opacity: 0.4;
+    }
+}
+
+/* How it works: the same pattern, only at the left and right edges, fading out towards the middle (like "Why a virtual space?") */
+.ox-how {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.ox-how::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url("../images/pattern-negative.png");
+    background-size: 1500px 844px;
+    opacity: 0.5;
+    -webkit-mask-image: linear-gradient(to right, #000 0, transparent 16%, transparent 84%, #000 100%);
+    mask-image: linear-gradient(to right, #000 0, transparent 16%, transparent 84%, #000 100%);
+}
+
+/* a slightly smaller pattern in "Why a virtual space?" and "How it works" */
+.wy::before,
+.ox-how::before {
+    background-size: 1200px 675px;
+}
+
+/* a little less opaque in "Why a virtual space?" and "How it works" */
+.wy::before,
+.ox-how::before {
+    opacity: 0.38;
+}
+
+/* less empty space between About and "Where we've been" (each section had its full padding, which doubled up) */
+#about {
+    padding-bottom: var(--space-8);
+}
+
+#projects {
+    padding-top: var(--space-8);
+}
+
+/* ---------- More Services: two event cards, then two smaller outlined cards ---------- */
+.mx__intro {
+    margin: var(--space-3) 0 0;
+    font-size: var(--text-sm);
+    opacity: 0.7;
+}
+
+.mx__row {
+    max-width: 60rem;
+    margin-inline: auto;
+}
+
+.mx__row--main {
+    margin-top: var(--space-8);
+}
+
+.mx__row--small {
+    margin-top: var(--space-4);
+}
+
+/* two across from tablets up, one per row on phones (the page-wide three-column rule is not used here) */
+@media (min-width: 40rem) {
+    .mx__row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 64rem) {
+    .mx__row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.px__note {
+    margin: 0 0 var(--space-4);
+    font-size: var(--text-sm);
+    opacity: 0.7;
+}
+
+.px__price + .px__note {
+    margin-top: calc(var(--space-1) * -1);
+}
+
+.px__btn {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+.px__price + .px__btn,
+.px__note + .px__btn,
+.px__list + .px__btn {
+    margin-top: var(--space-2);
+}
+
+/* the smaller cards: thin gold outline and a faint fill, like the event pills */
+.px__card--small {
+    padding: var(--space-4);
+    border: 1px solid rgba(var(--c-gold, 242, 196, 15), 0.5);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.px__card--small h3 {
+    font-size: 1.25rem;
+}
+
+/* Book a call pop-up: the same dark card as the price list, with a select, a date and a message box */
+.bk .pl__field select,
+.bk .pl__field textarea {
+    width: 100%;
+    padding: var(--space-3);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: var(--radius-sm);
+    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--white);
+    font: inherit;
+}
+
+.bk .pl__field select option {
+    background: var(--blue-night);
+    color: var(--white);
+}
+
+.bk .pl__field textarea {
+    resize: vertical;
+}
+
+.bk__when {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+}
+
+.bk__when input[type="date"] {
+    flex: 1 1 10rem;
+    width: auto;
+    color-scheme: dark;
+}
+
+.bk .bk__flex {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    margin: 0;
+    font-weight: 400;
+}
+
+.bk .bk__flex input {
+    width: auto;
+}
+
+.rf-contact.bk {
+    width: min(92vw, 30rem);
+    max-height: 92svh;
+    overflow-y: auto;
+}
+
+/* ---------- More Services: more style for the cards ---------- */
+
+/* the two event cards: blue card, yellow outline and offset shadow (like the pop-up cards), big yellow price, ticked list */
+.mx__row--main .px__card {
+    position: relative;
+    padding: var(--space-8);
+    border: 2px solid var(--yellow);
+    background: linear-gradient(160deg, var(--blue-hover) 0%, var(--blue) 55%, var(--blue-dark) 100%);
+    box-shadow: 0.5rem 0.5rem 0 rgba(242, 196, 15, 0.28);
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+/* a short yellow bar above each title */
+.mx__row--main .px__card::before {
+    content: "";
+    display: block;
+    width: 3rem;
+    height: 4px;
+    margin-bottom: var(--space-4);
+    border-radius: 2px;
+    background: var(--yellow);
+}
+
+.mx__row--main .px__card h3 {
+    margin-bottom: var(--space-4);
+    font-size: var(--text-sub);
+    color: var(--white);
+}
+
+.mx__row--main .px__list {
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+}
+
+.mx__row--main .px__list li,
+.px__card--small .px__list li {
+    position: relative;
+    padding-left: 1.875rem;
+    line-height: var(--lh-ui);
+}
+
+.mx__row--main .px__list li::before,
+.px__card--small .px__list li:not(:has(a))::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.15em;
+    width: 1.2rem;
+    height: 1.2rem;
+    border-radius: 50%;
+    background: var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b1734' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center / 70% no-repeat;
+}
+
+/* the price: large, in the display font, with a thin line above it */
+.mx__row--main .px__price {
+    padding-top: var(--space-4);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 1.6rem + 1.4vw, 2.5rem);
+    line-height: var(--lh-heading);
+    color: var(--yellow);
+}
+
+.mx__row--main .px__btn {
+    align-self: stretch;
+    justify-content: center;
+    margin-top: var(--space-4);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .mx__row--main .px__card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0.625rem 0.75rem 0 rgba(242, 196, 15, 0.35);
+    }
+}
+
+/* the two smaller cards: a little more polish, same outlined look */
+.px__card--small h3 {
+    color: var(--yellow);
+}
+
+.px__card--small .px__price {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--white);
+}
+
+/* row 2: two smaller cards side by side (stacked on phones); the "Something else" text and the footer community line */
+.px__text {
+    margin: 0 0 var(--space-4);
+}
+
+.px__card--small .px__text + .px__btn {
+    margin-top: auto;
+}
+
+.site-footer__community {
+    margin: var(--space-3) 0 0;
+    font-size: var(--text-sm);
+    opacity: 0.85;
+}
+
+.site-footer__community a {
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* "Something else in mind?": plain text beside the 360 card, not in a card */
+.mx__else {
+    align-self: center;
+    padding: var(--space-2) var(--space-2);
+}
+
+.mx__else h3 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-h3);
+    color: var(--white);
+}
+
+.mx__else .px__text {
+    max-width: 28rem;
+    margin: 0 0 var(--space-4);
+    opacity: 0.9;
+}
+
+/* More Services: more space between the cards, between the two rows, and under the title */
+.mx__row {
+    gap: var(--space-8);
+}
+
+.mx__row--main {
+    margin-top: var(--space-12);
+}
+
+.mx__row--small {
+    margin-top: var(--space-12);
+}
+
+@media (min-width: 64rem) {
+    .mx__row {
+        gap: var(--space-12);
+    }
+
+    .mx__row--small {
+        column-gap: var(--space-16);
+    }
+}
+
+/* the two event cards: a bit smaller (narrower, less padding, slightly smaller title and price) */
+.mx__row--main {
+    max-width: 50rem;
+}
+
+.mx__row--main .px__card {
+    padding: var(--space-6);
+}
+
+.mx__row--main .px__card h3 {
+    font-size: var(--text-h3);
+}
+
+.mx__row--main .px__price {
+    font-size: clamp(1.75rem, 1.5rem + 1vw, 2.125rem);
+}
+
+.mx__row--main .px__list {
+    gap: var(--space-2);
+}
+
+/* the 360 video tour card: same look as the two event cards (blue gradient, yellow outline and shadow, yellow bar, yellow price, full-width button), at its own smaller size */
+.mx__row--small .px__card--small {
+    position: relative;
+    border: 2px solid var(--yellow);
+    background: linear-gradient(160deg, var(--blue-hover) 0%, var(--blue) 55%, var(--blue-dark) 100%);
+    box-shadow: 0.5rem 0.5rem 0 rgba(242, 196, 15, 0.28);
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.mx__row--small .px__card--small::before {
+    content: "";
+    display: block;
+    width: 2.5rem;
+    height: 4px;
+    margin-bottom: var(--space-3);
+    border-radius: 2px;
+    background: var(--yellow);
+}
+
+.mx__row--small .px__card--small h3 {
+    color: var(--white);
+}
+
+.mx__row--small .px__card--small .px__price {
+    padding-top: var(--space-3);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--yellow);
+}
+
+.mx__row--small .px__card--small .px__btn {
+    align-self: stretch;
+    justify-content: center;
+    margin-top: var(--space-3);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .mx__row--small .px__card--small:hover {
+        transform: translateY(-3px);
+        box-shadow: 0.625rem 0.75rem 0 rgba(242, 196, 15, 0.35);
+    }
+}
+
+/* row 2 uses exactly the same width and gaps as row 1, so the 360 card lines up with Event Plus (and "Something else" with Event Exhibit) */
+.mx__row--small {
+    max-width: 50rem;
+}
+
+@media (min-width: 64rem) {
+    .mx__row--small {
+        column-gap: var(--space-12);
+    }
+}
+
+/* the 360 video tour card title: as big as the titles on the event cards above */
+.mx__row--small .px__card--small h3 {
+    font-size: var(--text-h3);
+}
+
+/* 360 video tour card: description, "See examples" link and a price with a small note */
+.px__link {
+    color: var(--white);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+}
+
+.px__link:hover,
+.px__link:focus-visible {
+    color: var(--yellow);
+}
+
+.px__card--small .px__link-row {
+    margin-bottom: var(--space-4);
+}
+
+.px__price-note {
+    display: inline;
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 400;
+    color: var(--white);
+    opacity: 0.8;
+}
+
+/* "Up to 10 rooms": its own subtle line under the price */
+.px__price-note {
+    display: block;
+    margin-top: var(--space-1);
+    opacity: 0.7;
+}
+
+/* the line under the pop-up title */
+.bk__lead {
+    margin: 0 0 var(--space-4);
+    font-size: var(--text-sm);
+    opacity: 0.85;
+}
+
+/* contact form intro: more space between the heading and the line under it */
+.of-start__intro h2 {
+    margin-bottom: var(--space-6);
+}
+
+/* contact form intro: more space between the line under the heading and the email / WhatsApp links */
+.of-start__intro .studio-lead {
+    margin-bottom: var(--space-8);
+}
+
+.of-start__intro .of-contact {
+    margin-top: var(--space-8);
+}
+
+/* ---------- Light forms ---------- */
+
+/* the main contact form card: a yellow border (the same yellow outline as the pop-up cards) */
+.of-formcard {
+    border-color: var(--yellow);
+    box-shadow: 0.625rem 0.625rem 0 rgba(21, 43, 102, 0.25);
+}
+
+/* the Book a call pop-up: a light card with the yellow outline, dark text and light fields, like the main form */
+.rf-contact.bk {
+    background: var(--white);
+    color: var(--text);
+}
+
+.bk .eyebrow {
+    color: var(--blue-outline);
+}
+
+.bk h2 {
+    color: var(--blue);
+}
+
+.bk .rf-contact__close {
+    color: var(--blue-night);
+}
+
+.bk .pl__field label {
+    color: var(--text);
+}
+
+.bk .pl__opt {
+    opacity: 0.7;
+}
+
+.bk .pl__field input,
+.bk .pl__field select,
+.bk .pl__field textarea {
+    border: 2px solid rgba(21, 43, 102, 0.35);
+    background-color: var(--white);
+    color: var(--text);
+    font-size: 1rem;
+}
+
+.bk .pl__field select option {
+    background: var(--white);
+    color: var(--text);
+}
+
+.bk .pl__field input:focus-visible,
+.bk .pl__field select:focus-visible,
+.bk .pl__field textarea:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 2px;
+    border-color: var(--blue);
+}
+
+.bk .pl__field input[aria-invalid] {
+    border-color: #b3261e;
+}
+
+.bk__when input[type="date"] {
+    color-scheme: light;
+}
+
+.bk .of-error {
+    color: #b3261e;
+}
+
+.bk .rf-contact__note,
+.bk .rf-contact__copy,
+.bk .bk__lead {
+    color: var(--text);
+}
+
+.bk .pl__thanks h2,
+.bk .pl__thanks .eyebrow {
+    color: var(--blue);
+}
+
+.bk .of-error {
+    color: #7a1610;
+}
+
+.bk .pl__thanks .eyebrow {
+    color: var(--blue-outline);
+}
+
+/* main contact form: the blue border is back as it was, with a yellow outline frame sitting behind the card, shifted down and to the right
+   (like the frames behind the Daddy's House photos). The card's own white panel and blue border are drawn by ::after so the frame can sit behind them. */
+.of-formcard {
+    position: relative;
+    border: 3px solid transparent;
+    background: transparent;
+    box-shadow: none;
+}
+
+.of-formcard::before,
+.of-formcard::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    z-index: -1;
+    border-radius: var(--radius-md);
+    pointer-events: none;
+}
+
+.of-formcard::before {
+    border: 3px solid var(--yellow);
+    transform: translate(0.75rem, 0.75rem);
+}
+
+.of-formcard::after {
+    border: 3px solid var(--blue);
+    background: var(--white);
+}
+
+/* keep the white panel and the yellow frame inside the card's own layer, so they are not hidden behind the section's background */
+.of-formcard {
+    isolation: isolate;
+}
+
+/* contact section, desktop: the left column (heading, text, email) becomes sticky the moment the top of the SECTION reaches the bottom of the header.
+   Its place in the section is the section's top padding below that, so the sticky offset is the header height (4rem) plus that padding. */
+@media (min-width: 64rem) {
+    .of-start__intro {
+        top: calc(var(--space-16) + var(--section));
+    }
+}
+
+/* price-list section: small muted line under the button */
+.ox__packages .ox__packages-meta {
+    margin: var(--space-3) 0 0;
+    opacity: 0.7;
+}
+
+/* down arrows on buttons and links that scroll down to another section: they nudge down (not sideways) on hover */
+.arrow-down {
+    display: inline-block;
+    transition: transform 180ms ease;
+}
+
+.site-nav__cta:hover .site-nav__arrow.arrow-down,
+.ow__go:hover span.arrow-down,
+.work-card:hover .work-card__go span.arrow-down,
+a:hover > .arrow-down {
+    transform: translateY(3px);
+}
+
+/* Footer: the same subtle pattern, strongest at the very bottom of the page and fading out upwards */
+.site-footer {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.site-footer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url("../images/pattern-negative.png");
+    background-size: 900px 506px;
+    background-position: center bottom;
+    opacity: 0.45;
+    -webkit-mask-image: linear-gradient(to top, #000 0, rgba(0, 0, 0, 0.55) 25%, transparent 70%);
+    mask-image: linear-gradient(to top, #000 0, rgba(0, 0, 0, 0.55) 25%, transparent 70%);
+}
+
+/* ---------- Footer redesign: brand, Explore, Get in touch, and a thin bottom bar ---------- */
+.site-footer .site-footer__label {
+    margin: 0 0 var(--space-4);
+    color: var(--yellow);
+    font-family: var(--font-label);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.site-footer__brand .site-footer__tagline {
+    margin-top: var(--space-4);
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: var(--lh-heading);
+}
+
+.site-footer__brand .site-footer__about {
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
+}
+
+/* the Get in touch column keeps its label inside the column, so the old column rule does not collapse its spacing */
+.site-footer__contact {
+    gap: var(--space-3);
+}
+
+.site-footer__contact .site-footer__label {
+    margin-bottom: var(--space-1);
+}
+
+.site-footer__contact .site-footer__wa {
+    font-weight: 700;
+    text-underline-offset: 4px;
+}
+
+/* the copy button is just a small icon now */
+.site-footer__copy {
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+}
+
+/* thin line, then the community line on the left and the copyright on the right */
+.site-footer .site-footer__bottom {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-6);
+    margin-top: var(--space-4);
+    padding-top: var(--space-6);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.site-footer .site-footer__bottom p {
+    margin: 0;
+    max-width: none;
+    font-size: var(--text-sm);
+    opacity: 1;
+}
+
+.site-footer .site-footer__community a {
+    color: var(--white);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.site-footer .site-footer__community a:hover,
+.site-footer .site-footer__community a:focus-visible {
+    color: var(--yellow);
+}
+
+/* phones: the bottom bar items stack and are centred */
+@media (max-width: 47.999rem) {
+    .site-footer .site-footer__bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* contact form intro: the contact links under the text are gone, so the heading and text get more vertical room; and the faster-reply line at the bottom of the forms */
+.of-start__intro h2 { margin-bottom: var(--space-8); }
+.of-start__intro .studio-lead { margin-bottom: 0; line-height: 1.75; }
+.of-fast, .bk__fast { margin-top: var(--space-2); }
+.of-fast a, .bk__fast a { color: var(--blue-outline); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; opacity: 1; }
+.bk .bk__lead { line-height: 1.7; }
+
+/* contact form section, desktop: the eyebrow, heading and text sit lower, level with the middle of the form card (the section is not otherwise changed) */
+@media (min-width: 64rem) {
+    .of-start__intro { padding-top: var(--space-24); }
+}
+
+/* the one small launch-package line under the museum and gallery offers */
+.ox-offer__launch {
+    padding-block: var(--space-8);
+}
+
+.ox-offer__launch .ox-offer__note {
+    max-width: 44rem;
+    margin: 0 auto;
+}
+
+/* the short line under the audience line in the gallery offer */
+.ox-offer__head .ox__audience + .ox__audience {
+    margin-top: var(--space-2);
+}
+
+/* the launch line under the two offers: a bigger link, and less space above it on desktop */
+.ox-offer__launch .ox-offer__note {
+    font-size: var(--text-lead);
+    opacity: 1;
+}
+
+.ox-offer__launch .ox-offer__note a {
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 2px;
+}
+
+@media (min-width: 64rem) {
+    #museum { padding-bottom: var(--space-6); }
+    .ox-offer__launch { padding-top: var(--space-4); padding-bottom: var(--space-12); }
+}
+
+/* the "ugaverse" logo text: no outline on the home page */
+.page-home .logo { text-shadow: none; }

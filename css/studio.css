@@ -935,3 +935,11 @@
     color: var(--blue);
     font-weight: 700;
 }
+
+/* "Where we've been": every photo is cropped to the same 3:2 shape, so the strip is even. Tall photos keep their upper part (faces); the enlarged view still shows the whole photo. */
+.studio-band .photo-band__item img {
+    width: calc(clamp(9rem, 17vw, 14.5rem) * 1.5);
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    object-position: center 30%;
+}

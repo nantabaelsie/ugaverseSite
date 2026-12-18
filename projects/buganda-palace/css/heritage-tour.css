@@ -2387,3 +2387,733 @@ html.is-tour-fullscreen body {
         bottom: var(--space-8);
     }
 }
+
+/* =====================================================================
+   Rebuild (Dec 2026): preview note, facts row, "How we make it" timeline,
+   "The Enju launch" strip, "What yours could include", "Imagine your story here"
+   ===================================================================== */
+
+/* small muted note under the hero buttons */
+.htour-preview-note {
+    max-width: 34rem;
+    margin: var(--space-5, 1.25rem) 0 0;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: var(--text-sm);
+    line-height: var(--lh-ui);
+}
+
+/* facts row: one line of short facts, wrapping on small screens */
+.htour-facts {
+    padding-block: var(--space-6);
+    background: var(--blue-night);
+    color: var(--white);
+}
+
+.htour-facts__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2) 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    text-align: center;
+}
+
+.htour-facts__list li {
+    display: inline-flex;
+    align-items: center;
+}
+
+.htour-facts__list li + li::before {
+    content: "\00b7";
+    margin-inline: 0.75em;
+    color: var(--yellow);
+    font-weight: 800;
+}
+
+@media (min-width: 40rem) {
+    .htour-facts__list { font-size: var(--text-base); }
+}
+
+/* How we make it: the home page's vertical timeline, on this page's dark blue with the pattern at the edges */
+.htour-process {
+    background: var(--blue-night);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    color: var(--white);
+}
+
+.htour-process::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url("/images/pattern-negative.png");
+    background-size: 1200px 675px;
+    opacity: 0.38;
+    -webkit-mask-image: linear-gradient(to right, #000 0, transparent 16%, transparent 84%, #000 100%);
+    mask-image: linear-gradient(to right, #000 0, transparent 16%, transparent 84%, #000 100%);
+}
+
+.htour-process__head {
+    max-width: 44rem;
+    margin: 0 0 var(--space-6);
+}
+
+.htour-process__head h2 {
+    margin: 0 0 var(--space-4);
+    color: var(--white);
+}
+
+.htour-process__intro {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: var(--text-lead);
+    line-height: var(--lh-body);
+}
+
+.hw__steps {
+    position: relative;
+    display: grid;
+    gap: var(--space-12);
+    margin: var(--space-8) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hw__steps::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 1.125rem;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.hw__step {
+    position: relative;
+    display: grid;
+    gap: var(--space-4);
+    padding-left: 3.5rem;
+}
+
+.hw__pic {
+    position: relative;
+    width: 7.5rem;
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.hw__img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: var(--blue);
+}
+
+/* placeholder for a photo that is still to come */
+.hw__pic--ph {
+    display: grid;
+    place-items: center;
+    border: 2px dashed rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.hw__text { max-width: 28rem; }
+
+.hw__text h3 {
+    margin: 0 0 var(--space-2);
+    font-size: clamp(1.5rem, 1.25rem + 1vw, 1.875rem);
+    font-weight: 800;
+}
+
+.hw__text p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.45;
+    opacity: 0.85;
+    text-wrap: balance;
+}
+
+.hw__num {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 2px solid var(--yellow);
+    border-radius: 50%;
+    background: var(--blue-night);
+    color: var(--yellow);
+    font-weight: 800;
+    line-height: 1;
+}
+
+@media (min-width: 48rem) {
+    .hw__steps { gap: var(--space-12); }
+    .hw__steps::before { left: 50%; transform: translateX(-50%); }
+
+    .hw__step {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        column-gap: var(--space-12);
+        padding-left: 0;
+    }
+
+    .hw__pic { grid-column: 1; grid-row: 1; justify-self: end; width: 9rem; }
+    .hw__text { grid-column: 2; grid-row: 1; }
+    .hw__step:nth-child(even) .hw__pic { grid-column: 2; justify-self: start; }
+    .hw__step:nth-child(even) .hw__text { grid-column: 1; justify-self: end; text-align: right; }
+
+    .hw__num {
+        top: 50%;
+        left: 50%;
+        width: 2.75rem;
+        height: 2.75rem;
+        transform: translate(-50%, -50%);
+    }
+}
+
+@media (min-width: 64rem) {
+    .hw__step { column-gap: var(--space-24); }
+    .hw__text p { font-size: 1.125rem; }
+}
+
+/* The Enju launch: the strip's heading has a short line under it, and no call-to-action line sits under the photos any more */
+.htour-making__sub {
+    margin: var(--space-3) 0 0;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: var(--text-lead, 1.125rem);
+}
+
+.htour-launch .photo-band {
+    padding-bottom: var(--space-12);
+}
+
+@media (min-width: 64rem) {
+    .htour-launch .photo-band { padding-bottom: 5rem; }
+    .htour-launch .photo-band__arrow { top: calc(50% + 3.2rem); }
+}
+
+.htour-launch { padding-block: 0; }
+
+/* the launch strip: the home page's pattern in the two top corners, behind the photos and clear of the heading */
+.htour-launch .photo-band {
+    isolation: isolate;
+}
+
+.htour-launch .photo-band::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url("/images/pattern-negative.png");
+    background-size: 900px 506px;
+    background-repeat: no-repeat;
+    opacity: 0.4;
+    -webkit-mask-image: radial-gradient(circle at 0 0, #000 0, transparent 13rem), radial-gradient(circle at 100% 0, #000 0, transparent 13rem);
+    mask-image: radial-gradient(circle at 0 0, #000 0, transparent 13rem), radial-gradient(circle at 100% 0, #000 0, transparent 13rem);
+}
+
+@media (min-width: 64rem) {
+    .htour-launch .photo-band::before {
+        -webkit-mask-image: radial-gradient(circle at 0 0, #000 0, transparent 20rem), radial-gradient(circle at 100% 0, #000 0, transparent 20rem);
+        mask-image: radial-gradient(circle at 0 0, #000 0, transparent 20rem), radial-gradient(circle at 100% 0, #000 0, transparent 20rem);
+    }
+}
+
+/* Imagine your story here: a framed call-to-action card, in the style of the home page's form card */
+.htour-imagine { color: var(--white); }
+
+.htour-imagine__card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    max-width: 56rem;
+    margin-inline: auto;
+    padding: var(--space-10, 2.5rem) var(--space-6);
+    border: 3px solid var(--yellow);
+    border-radius: var(--radius-md);
+    background: linear-gradient(160deg, var(--blue) 0%, var(--blue-night) 100%);
+    text-align: center;
+    box-shadow: 0.75rem 0.75rem 0 rgba(242, 196, 15, 0.35);
+}
+
+.htour-imagine__card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url("/images/pattern-negative.png") no-repeat 100% 0 / 700px auto;
+    opacity: 0.3;
+    -webkit-mask-image: radial-gradient(circle at 100% 0, #000 0, transparent 16rem);
+    mask-image: radial-gradient(circle at 100% 0, #000 0, transparent 16rem);
+}
+
+.htour-imagine__card .eyebrow { margin: 0 0 var(--space-3); }
+.htour-imagine h2 { margin: 0; color: var(--white); font-size: 2rem; line-height: var(--lh-heading); }
+.htour-imagine__text {
+    max-width: 34rem;
+    margin: var(--space-4) auto var(--space-8);
+    color: rgba(255, 255, 255, 0.88);
+    font-size: var(--text-lead);
+    line-height: var(--lh-body);
+}
+
+.htour-imagine__actions { display: grid; justify-items: center; gap: var(--space-4); }
+
+@media (min-width: 40rem) {
+    .htour-imagine__card { padding: var(--space-12) var(--space-10, 2.5rem); }
+    .htour-imagine h2 { font-size: 2.75rem; }
+}
+
+@media (min-width: 64rem) { .htour-imagine h2 { font-size: 3.25rem; } }
+
+/* the form's section on this page: the home page's spacing for its left column */
+.of-start { scroll-margin-top: var(--space-4); }
+
+/* The problem (id "story"): the look of "Why a virtual space?" on the home page: dark, centred heading, two columns in a thin gold outline, small icons, pattern at the edges */
+#story.htour-problem {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding-bottom: var(--section);
+    color: var(--text);
+}
+
+#story.htour-problem::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url("/images/pattern-negative.png");
+    background-size: 1200px 675px;
+    opacity: 0.38;
+    -webkit-mask-image: linear-gradient(to right, #000 0, transparent 16%, transparent 84%, #000 100%), linear-gradient(to bottom, #000 0, transparent 18%, transparent 82%, #000 100%);
+    mask-image: linear-gradient(to right, #000 0, transparent 16%, transparent 84%, #000 100%), linear-gradient(to bottom, #000 0, transparent 18%, transparent 82%, #000 100%);
+}
+
+.htour-problem__head { max-width: 44rem; margin: 0 auto; text-align: center; }
+.htour-problem__head .eyebrow { margin: 0 0 var(--space-3); color: var(--yellow); }
+.htour-problem__head h2 { margin: 0; color: var(--white); }
+
+.htour-problem__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    max-width: 60rem;
+    margin: var(--space-12) auto 0;
+    padding: var(--space-6);
+    list-style: none;
+    border: 1px solid rgba(242, 196, 15, 0.5);
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.htour-problem__grid .wy__item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-4);
+}
+
+.htour-problem__grid .wy__item svg { flex: none; margin-top: 0.15rem; color: var(--yellow); }
+.htour-problem__grid .wy__item h3 { margin: 0 0 var(--space-1); font-weight: 800; }
+.htour-problem__grid .wy__item p { margin: 0; opacity: 0.85; line-height: 1.45; }
+.htour-problem__grid .htour-limit__answer { margin-top: var(--space-2) !important; color: var(--yellow); font-weight: 700; opacity: 1 !important; }
+
+@media (min-width: 48rem) {
+    .htour-problem__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(3, auto);
+        grid-auto-flow: column;
+        gap: var(--space-8) var(--space-16);
+        padding: var(--space-8) var(--space-12);
+    }
+}
+
+.htour-problem__close {
+    max-width: 44rem;
+    margin: var(--space-10, 2.5rem) auto 0;
+    color: var(--white);
+    font-size: var(--text-lead);
+    font-weight: 800;
+    line-height: var(--lh-body);
+    text-align: center;
+}
+
+.htour-problem__small { margin: var(--space-3) 0 0; font-size: var(--text-sm); text-align: center; opacity: 0.65; }
+
+/* Who your story can reach: text on the left, the photo slideshow on the right (like the old "Who it helps"), then a row of figures */
+.htour-reach .htour-who__text {
+    justify-items: start;
+    text-align: left;
+}
+
+.htour-reach .htour-who__text h2 { margin: 0; color: var(--white); }
+.htour-reach .htour-who__lead { margin: 0; max-width: 34rem; }
+
+.htour-reach__list {
+    display: grid;
+    gap: var(--space-4);
+    width: 100%;
+    max-width: 34rem;
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.htour-reach__list li {
+    display: grid;
+    gap: 0.15rem;
+    padding-left: var(--space-4);
+    border-left: 3px solid var(--yellow);
+    line-height: 1.45;
+}
+
+.htour-reach__list strong { color: var(--white); font-family: var(--font-display); font-size: var(--text-lead); font-weight: 800; }
+.htour-reach__list span { color: rgba(255, 255, 255, 0.85); }
+
+.htour-reach__foot {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-4);
+    margin-top: var(--space-12);
+    text-align: center;
+}
+
+/* the row of figures: large numbers, small labels under them. Each figure is one <li data-stat>; the page hides any still left as [NUMBER]. */
+.htour-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-6) var(--space-12);
+    width: 100%;
+    margin: 0;
+    padding: var(--space-6) 0;
+    border-block: 1px solid rgba(242, 196, 15, 0.5);
+    list-style: none;
+}
+
+.htour-stats[hidden], .htour-stat[hidden], .htour-stats__note[hidden] { display: none; }
+
+.htour-stat { display: grid; gap: var(--space-1); min-width: 7rem; }
+
+.htour-stat__num {
+    color: var(--yellow);
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1;
+}
+
+.htour-stat__label { color: rgba(255, 255, 255, 0.85); font-size: var(--text-sm); }
+
+.htour-stats__note { margin: 0; color: rgba(255, 255, 255, 0.6); font-size: var(--text-sm); }
+
+.htour-reach__actions { margin-top: var(--space-4); }
+
+/* ribbon of three highlights, just below the "Who your story can reach" items: each one is a gold-outlined circle with a large Roca Two word or number and a small line under it, centred in the circle */
+.htour-ribbon {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: var(--space-6);
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.htour-ribbon li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    width: 14rem;
+    aspect-ratio: 1 / 1;
+    padding: var(--space-4);
+    border: 2px solid var(--yellow);
+    border-radius: 50%;
+    /* the look of the event price cards on the home page: blue gradient, yellow outline, yellow offset shadow */
+    background: linear-gradient(160deg, var(--blue-hover) 0%, var(--blue) 55%, var(--blue-dark) 100%);
+    box-shadow: 0.5rem 0.5rem 0 rgba(242, 196, 15, 0.28);
+    text-align: center;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.htour-ribbon svg { margin-bottom: var(--space-1); color: var(--yellow); }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .htour-ribbon li:hover {
+        transform: translateY(-3px);
+        box-shadow: 0.625rem 0.75rem 0 rgba(242, 196, 15, 0.35);
+    }
+}
+
+.htour-ribbon__big {
+    color: var(--yellow);
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.htour-ribbon__small {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    line-height: 1.3;
+    text-wrap: balance;
+}
+
+@media (min-width: 48rem) {
+    .htour-ribbon { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .htour-ribbon li { width: 15rem; }
+    .htour-ribbon__big { font-size: 2.25rem; }
+}
+
+/* more room between the ribbon and the "Meet Ugaverse" button */
+.htour-ribbon {
+    margin-bottom: var(--space-8);
+}
+
+/* The problem section ("story") on a light background, with the pattern kept very subtle */
+#story.htour-problem::after {
+    opacity: 0.035;
+}
+
+#story .htour-problem__head .eyebrow { color: var(--blue-outline); }
+#story .htour-problem__head h2 { color: var(--blue); }
+
+#story .htour-problem__grid {
+    border-color: rgba(21, 43, 102, 0.3);
+    background: rgba(255, 255, 255, 0.65);
+}
+
+#story .htour-problem__grid .wy__item svg { color: var(--blue); }
+#story .htour-problem__grid .wy__item h3 { color: var(--blue); }
+#story .htour-problem__grid .wy__item p { color: var(--text); opacity: 0.9; }
+#story .htour-problem__grid .htour-limit__answer { color: var(--blue); }
+#story .htour-problem__grid .htour-limit__answer span { color: #b8860b; }
+
+#story .htour-problem__close { color: var(--blue); }
+#story .htour-problem__small { color: var(--text); }
+
+/* the answer lines in the problem section: no arrow, a lighter blue */
+#story .htour-problem__grid .htour-limit__answer { color: var(--blue-outline); }
+
+/* the small link at the end of the preview note under the hero */
+.htour-preview-note__link {
+    display: inline-block;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+}
+
+.htour-preview-note__link:hover { color: var(--white); }
+
+/* the answer lines in the problem section: a lighter, brighter blue (still dark enough to read on the light background) */
+#story .htour-problem__grid .htour-limit__answer { color: #2a66c9; }
+
+/* the answer lines in the problem section: the lighter blue (this selector is more specific than the "#story ... p" text rule, which was keeping them dark) */
+#story .htour-problem__grid .wy__item p.htour-limit__answer {
+    color: #1f57c2;
+    opacity: 1;
+    font-weight: 700;
+}
+
+/* "Why go virtual": the five items as a plain list (no cards, no box): a bold heading, then a Challenge line and a stronger Solution line */
+#story .htour-problem__grid {
+    padding: 0;
+    border: 0;
+    background: none;
+    max-width: 60rem;
+}
+
+@media (min-width: 48rem) {
+    #story .htour-problem__grid {
+        padding: 0;
+        gap: var(--space-10, 2.5rem) var(--space-16);
+    }
+}
+
+.htour-limit h3 {
+    margin: 0 0 var(--space-2);
+    color: var(--blue);
+    font-size: var(--text-lead);
+    font-weight: 800;
+}
+
+#story .htour-limit p { margin: 0; line-height: 1.45; }
+
+#story .htour-limit .htour-limit__challenge { color: var(--text); opacity: 0.85; }
+
+#story .htour-limit .htour-limit__answer {
+    margin-top: var(--space-2);
+    color: #1f57c2;
+    font-weight: 700;
+    opacity: 1;
+}
+
+.htour-limit__label {
+    font-size: var(--text-sm);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+.htour-limit__challenge .htour-limit__label { color: var(--text); }
+
+/* the Challenge / Solution labels: small, bold capitals, so they read as labels */
+#story .htour-limit .htour-limit__label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* "Who your story reaches": the five titles in yellow */
+.htour-reach__list strong { color: var(--yellow); }
+
+/* the closing line of the "Physical spaces" section in Roca Two */
+#story .htour-problem__close {
+    font-family: var(--font-display);
+    font-weight: 800;
+}
+
+/* the thin outline box around the whole list of five items, as before */
+#story .htour-problem__grid {
+    padding: var(--space-6);
+    border: 1px solid rgba(21, 43, 102, 0.3);
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.65);
+}
+
+@media (min-width: 48rem) {
+    #story .htour-problem__grid {
+        padding: var(--space-8) var(--space-12);
+        gap: var(--space-8) var(--space-16);
+    }
+}
+
+/* What yours could include */
+.htour-includes { color: var(--white); }
+.htour-includes h2 { margin: 0; color: var(--white); text-align: center; }
+.htour-includes__intro {
+    margin: var(--space-3) 0 var(--space-8);
+    color: rgba(255, 255, 255, 0.85);
+    font-size: var(--text-lead);
+    line-height: var(--lh-body);
+    text-align: center;
+}
+
+.htour-includes__list {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+}
+
+.htour-includes__list li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-3);
+    align-items: start;
+    padding: var(--space-4);
+    border: 1px solid rgba(242, 196, 15, 0.55);
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.05);
+    line-height: 1.45;
+}
+
+.htour-includes__list li svg { margin-top: 0.15em; color: var(--yellow); }
+.htour-includes__list strong { color: var(--white); }
+
+@media (min-width: 40rem) {
+    .htour-includes__list { grid-template-columns: 1fr 1fr; }
+}
+
+/* the small muted "About this tour" row above the footer's bottom bar (this page only) */
+.site-footer .site-footer__tour {
+    grid-column: 1 / -1;
+    margin: var(--space-4) 0 0;
+    max-width: none;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+}
+
+.site-footer__inner > .site-footer__tour a {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.site-footer__inner > .site-footer__tour a:hover { color: var(--white); }
+
+/* "Why go virtual": the outline box takes the thin gold outline of the event pills on the home page (only the border colour changes) */
+#story .htour-problem__grid {
+    border: 1px solid rgba(var(--c-gold, 242, 196, 15), 0.5);
+}
+
+/* "How we make it": the heading is yellow */
+.htour-process__head h2 { color: var(--yellow); }
+
+/* hero: the "Why go virtual" text link is quieter than the button (lighter weight, thin underline, softer colour) */
+.htour-hero .hero__link {
+    font-weight: 500;
+    text-decoration-thickness: 1px;
+    opacity: 0.8;
+}
+.htour-hero .hero__link:hover { opacity: 1; }
+
+/* hero: the main button shines like the header button, a little later (so the two do not flash together) */
+.htour-hero .hero__actions .button--yellow {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--yellow-soft), var(--yellow));
+    box-shadow: 0 6px 18px rgba(var(--c-gold, 242, 196, 15), 0.3);
+}
+.htour-hero .hero__actions .button--yellow::after {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 40%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    content: "";
+    pointer-events: none;
+    transform: translateX(-160%) skewX(-18deg);
+    animation: cta-shine 5s ease-in-out 4s infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+    .htour-hero .hero__actions .button--yellow::after { display: none; }
+}
+
+/* hero button: the shine sweeps behind the words, so the text stays sharp */
+.htour-hero .hero__actions .button--yellow { isolation: isolate; }
+.htour-hero .hero__actions .button--yellow::after { z-index: -1; }
+
+/* the "ugaverse" logo text: no outline on this page */
+.logo { text-shadow: none; }

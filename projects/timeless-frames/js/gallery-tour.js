@@ -13,7 +13,7 @@
 (function () {
     const GAME_URL = "https://timeless-frames.vercel.app";
     const GAME_ORIGIN = new URL(GAME_URL).origin;
-    const GAME_TITLE = "TOUR: Timeless Frames Photo Exhibition";
+    const GAME_TITLE = "Timeless Frames: a virtual museum";
 
     const root = document.documentElement;
     const modal = document.querySelector("[data-tour-modal]");
@@ -609,7 +609,7 @@
 
     // ---- Share ----
     const pageUrl = window.location.href.split("#")[0];
-    const pageText = GAME_TITLE + ": a virtual photo exhibition by Ssenyonyi Derrick";
+    const pageText = GAME_TITLE + ": a virtual museum by Ssenyonyi Derrick";
     const status = document.querySelector("[data-share-status]");
     const nativeShare = document.querySelector("[data-share-native]");
     const copyLink = document.querySelector("[data-share-copy]");

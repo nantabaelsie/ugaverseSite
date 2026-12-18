@@ -23,7 +23,7 @@
         if (!frame) {
             frame = document.createElement("iframe");
             frame.src = "/projects/online-tours/player.html#scene=" + index;
-            frame.title = "360° online tour";
+            frame.title = "360° video tour";
             frame.allow = "fullscreen; autoplay; accelerometer; gyroscope; xr-spatial-tracking";
             frame.addEventListener("load", function () {
                 ready = true;

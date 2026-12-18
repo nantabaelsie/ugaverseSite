@@ -122,6 +122,36 @@
         if (event.pointerType === "mouse") target = 1;
     });
 
+    // a touchpad (or a mouse with sideways scrolling) swiping sideways over the band moves it; up and down still scrolls the page as normal.
+    // It behaves like a drag: the band follows the fingers, and when they lift it carries on with the swipe's momentum and then eases back to its normal speed.
+    let wheelVelocity = 0;
+    let wheelLast = 0;
+    let wheelTimer = null;
+    band.addEventListener("wheel", (event) => {
+        if (Math.abs(event.deltaX) <= Math.abs(event.deltaY) || event.ctrlKey || pressId !== null) return;
+        event.preventDefault();
+        const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerWidth : 1;   // lines and pages to px
+        const delta = event.deltaX * unit;
+        const now = performance.now();
+        if (!dragging) {                 // first event of a swipe: stop the automatic movement and any earlier momentum
+            dragging = true;
+            wheelVelocity = 0;
+            boost = 0;
+        } else {
+            const dt = Math.max(now - wheelLast, 1);
+            wheelVelocity = wheelVelocity * 0.6 + (delta / dt * 1000) * 0.4;
+        }
+        wheelLast = now;
+        pos += delta;
+        render();
+        clearTimeout(wheelTimer);
+        wheelTimer = setTimeout(() => {   // no more events: the fingers have lifted
+            dragging = false;
+            boost = Math.max(-MAX_BOOST, Math.min(MAX_BOOST, wheelVelocity));
+            factor = 0;
+        }, 80);
+    }, { passive: false });
+
     // drag and swipe
     let pressId = null;
     let startX = 0;

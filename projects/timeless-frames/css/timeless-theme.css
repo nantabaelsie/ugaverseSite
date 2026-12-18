@@ -3,15 +3,15 @@
    Both stylesheets read their colours from these variables (the "--c-..." ones hold red, green, blue numbers). To tune the look, change them here. */
 :root {
     /* the dark sections */
-    --blue: #113e2b;
-    --blue-dark: #0c3021;
-    --blue-night: #08241a;
-    --blue-hover: #18513a;
-    --blue-outline: #196f43;   /* the small green labels on light sections (contrast 6:1 on the light background) */
+    --blue: #0e4a32;
+    --blue-dark: #0a3b27;
+    --blue-night: #062b1d;
+    --blue-hover: #16603f;
+    --blue-outline: #17744a;   /* the small green labels on light sections (contrast 6:1 on the light background) */
 
     /* the gold accent: a little softer than the homepage's yellow */
-    --yellow: #e3b94a;
-    --yellow-soft: #edcc72;
+    --yellow: #f5c33b;
+    --yellow-soft: #f9d56e;
 
     /* light sections: warm cream and deep green text */
     --off-white: #d8d7d0;      /* the cream base, about 12% darker (same hue and saturation) */
@@ -23,7 +23,7 @@
     --c-lav: 134, 169, 84;     /* the fade at the bottom of each light section: a yellower green, about 12% darker */
     --c-tint: 180, 194, 132;   /* the flat tint over the cream: a soft yellow-green, about 12% darker */
 
-    --c-gold: 227, 185, 74;
+    --c-gold: 245, 195, 59;
     --c-shade: 3, 16, 10;
     --c-shade2: 3, 14, 9;
     --c-shadow: 6, 28, 18;

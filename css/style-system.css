@@ -3280,3 +3280,17 @@ a.dh__phone-caption:hover {
         transform: none;
     }
 }
+
+/* "Skip to main content": hidden until a keyboard user tabs to it */
+.skip-link {
+    visibility: hidden;
+}
+
+.skip-link:focus-visible {
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.skip-link:focus:not(:focus-visible) {
+    transform: translateY(-160%);
+}

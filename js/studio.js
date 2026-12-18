@@ -25,7 +25,8 @@
                 const img = slide.querySelector("img");
                 if (on && img) img.loading = "eager";
             });
-            lines.forEach((line, i) => line.classList.toggle("is-active", i === index));
+            // one line of words can sit over several photos: the last line stays up
+            lines.forEach((line, i) => line.classList.toggle("is-active", i === Math.min(index, lines.length - 1)));
             dots.forEach((dot, i) => {
                 dot.classList.toggle("is-active", i === index);
                 dot.setAttribute("aria-current", i === index ? "true" : "false");

@@ -28,6 +28,11 @@
         closer.addEventListener("click", () => card.close());
     });
 
+    // links inside the card that go to a section on the page close the card first
+    card.querySelectorAll("[data-contact-close-link]").forEach((link) => {
+        link.addEventListener("click", () => card.close());
+    });
+
     // a click on the dark backdrop (outside the card) closes it
     card.addEventListener("click", (event) => {
         const box = card.getBoundingClientRect();

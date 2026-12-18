@@ -1033,14 +1033,13 @@ button.rf-copy__link {
     aspect-ratio: 3 / 2;
 }
 
-/* ---------- Restored: plain blue hero, no purple glow on this page ---------- */
+/* ---------- Purple glow: back on the blue sections, not in the hero ---------- */
+
+/* The purple glow is back on the blue sections (it is pinned to the bottom of the screen and shows through them).
+   The hero keeps a solid navy background, so no glow shows there. */
 
 .rf-hero {
-    background: transparent;
-}
-
-.glow {
-    display: none;
+    background: var(--blue-night);
 }
 
 /* ---------- About on a dark background ---------- */
@@ -1663,4 +1662,35 @@ button.work-card__go {
     text-decoration: underline;
     text-underline-offset: 0.3em;
     white-space: nowrap;
+}
+
+/* ---------- Hero extras: the outlined Contact us button, the small hint line above the buttons, the text link under them ---------- */
+
+.rf-copy__contactbtn {
+    border: 2px solid var(--white);
+    background: rgba(11, 23, 52, 0.35);
+    color: var(--white);
+    cursor: pointer;
+}
+
+.rf-copy__contactbtn:hover {
+    border-color: var(--yellow);
+    color: var(--yellow);
+}
+
+.rf-copy__hint {
+    margin: 0 0 var(--space-3);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.rf-hero .rf-copy__link {
+    display: inline-block;
+    margin-top: var(--space-4);
+}
+
+/* About: two short paragraphs, with a little space between them */
+.rf-about__text .studio-lead + .studio-lead {
+    margin-top: var(--space-4);
 }
