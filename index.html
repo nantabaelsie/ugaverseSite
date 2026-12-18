@@ -30,7 +30,7 @@
     <link rel="stylesheet" href="css/style-system.css?v=20261216a">
     <link rel="stylesheet" href="css/studio.css?v=20261221a">
     <link rel="stylesheet" href="css/refresh.css?v=20261218a">
-    <link rel="stylesheet" href="css/offer.css?v=20261221a">
+    <link rel="stylesheet" href="css/offer.css?v=20261222a">
     <script src="js/site.js?v=20261113k" defer></script>
     <script src="js/reveal-system.js?v=20261113k" defer></script>
     <script src="js/strip-system.js?v=20261113k" defer></script>
@@ -39,7 +39,7 @@
     <script src="js/studio.js?v=20261212a" defer></script>
     <script src="js/contact-card.js?v=20261212a" defer></script>
     <script src="js/rotate.js?v=20261218b" defer></script>
-    <script src="js/project-form.js?v=20261220a" defer></script>
+    <script src="js/project-form.js?v=20261222a" defer></script>
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     </script>
@@ -262,7 +262,7 @@
             <div class="container">
                 <header class="ox-offer__head reveal">
                     <p class="eyebrow">Story Museum</p>
-                    <h2 class="ox__headline">The whole story, in 3D.</h2>
+                    <h2 class="ox__headline">The full story, in 3D.</h2>
                     <p class="ox__audience">For organisations, brands, schools and heritage sites.</p>
                 </header>
                 <div class="ox__top">
@@ -331,7 +331,7 @@
                     <h3>Download the full price list</h3>
                     <p>Every package, what it includes and what it costs.</p>
                     <div class="ox__actions"><button class="button button--yellow button--large" type="button" data-pricelist-open>Get the price list</button></div>
-                    <p class="ox__small ox__packages-meta">Free PDF &middot; 3 pages &middot; Prices for 2027</p>
+                    <p class="ox__small ox__packages-meta">Free PDF &middot; 2 pages &middot; Prices for 2027</p>
                 </div>
             </div>
         </section>
@@ -485,13 +485,15 @@
                         <ul class="px__list" role="list"><li>2 VR headsets and 2 backups</li><li>2 instructors</li><li>Up to 6 hours</li><li>30&ndash;50 guests</li></ul>
                         <p class="px__price">UGX 800k</p>
                         <p class="px__note">Optional: display screen +UGX 350k &middot; custom branding +UGX 150k</p>
-                        <a class="button button--yellow px__btn" href="https://wa.me/256790773275?text=Hello%20Ugaverse%2C%20I'd%20like%20to%20book%20Event%20Plus." target="_blank" rel="noopener noreferrer">Book now <span aria-hidden="true">&rarr;</span></a>
+                        <a class="button button--yellow px__btn" href="#start" data-preselect-create="VR for events &ndash; Plus" data-open-popup>Book now <span aria-hidden="true">&rarr;</span></a>
+                        <p class="px__wa"><a href="https://wa.me/256790773275?text=Hello%20Ugaverse%2C%20I'd%20like%20to%20book%20Event%20Plus." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 20.8l1.3-4.4A9 9 0 1 1 8 19.7z"/><path d="M8.6 8.4c.3-.5 1-.6 1.3 0l.8 1.7-.8 1c.8 1.5 1.8 2.5 3.3 3.2l.9-1 1.8.9c.1 1-.8 1.9-1.9 1.8-3.2-.3-5.9-3-6.2-5.700 0-.8.3-1.4.8-1.9z"/></svg><span>or message us on WhatsApp</span></a></p>
                     </li>
                     <li class="px__card">
                         <h3>Event Exhibit</h3>
                         <ul class="px__list" role="list"><li>4 VR headsets and 4 backups</li><li>Display screen</li><li>4 instructors</li><li>6&ndash;12 hours</li><li>100+ guests</li><li>Branded setup</li></ul>
                         <p class="px__price">UGX 2M</p>
-                        <a class="button button--yellow px__btn" href="https://wa.me/256790773275?text=Hello%20Ugaverse%2C%20I'd%20like%20to%20book%20Event%20Exhibit." target="_blank" rel="noopener noreferrer">Book now <span aria-hidden="true">&rarr;</span></a>
+                        <a class="button button--yellow px__btn" href="#start" data-preselect-create="VR for events &ndash; Exhibit" data-open-popup>Book now <span aria-hidden="true">&rarr;</span></a>
+                        <p class="px__wa"><a href="https://wa.me/256790773275?text=Hello%20Ugaverse%2C%20I'd%20like%20to%20book%20Event%20Exhibit." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 20.8l1.3-4.4A9 9 0 1 1 8 19.7z"/><path d="M8.6 8.4c.3-.5 1-.6 1.3 0l.8 1.7-.8 1c.8 1.5 1.8 2.5 3.3 3.2l.9-1 1.8.9c.1 1-.8 1.9-1.9 1.8-3.2-.3-5.9-3-6.2-5.700 0-.8.3-1.4.8-1.9z"/></svg><span>or message us on WhatsApp</span></a></p>
                     </li>
                 </ul>
                 <ul class="px__grid mx__row mx__row--small reveal" role="list">
@@ -537,6 +539,8 @@
                             <legend>What do you want to create?</legend>
                             <label><input type="radio" name="create" value="Museum Essentials"><span>Museum Essentials</span></label>
                             <label><input type="radio" name="create" value="Story Museum"><span>Story Museum</span></label>
+                            <label><input type="radio" name="create" value="VR for events &ndash; Plus"><span>VR for events &ndash; Plus</span></label>
+                            <label><input type="radio" name="create" value="VR for events &ndash; Exhibit"><span>VR for events &ndash; Exhibit</span></label>
                             <label><input type="radio" name="create" value="360&deg; video tour"><span>360&deg; video tour</span></label>
                             <label><input type="radio" name="create" value="Something else"><span>Something else</span></label>
                             <label><input type="radio" name="create" value="Not sure" checked><span>Not sure</span></label>
@@ -689,9 +693,9 @@
                 <select id="bk-interest" name="interest">
                     <option>Museum Essentials</option>
                     <option>Story Museum</option>
+                    <option>VR for events &ndash; Plus</option>
+                    <option>VR for events &ndash; Exhibit</option>
                     <option>360&deg; video tour</option>
-                    <option>VR for events</option>
-                    <option>Headset rental</option>
                     <option>Something else</option>
                     <option>Not sure</option>
                 </select>
@@ -717,6 +721,6 @@
             <button class="button button--yellow button--large rf-contact__button" type="button" data-booking-close>Close</button>
         </div>
     </dialog>
-    <script src="js/booking-popup.js?v=20261220a" defer></script>
+    <script src="js/booking-popup.js?v=20261222a" defer></script>
 </body>
 </html>

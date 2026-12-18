@@ -3222,3 +3222,8 @@ a:hover > .arrow-down {
 
 /* the "ugaverse" logo text: no outline on the home page */
 .page-home .logo { text-shadow: none; }
+
+/* event cards: the small WhatsApp link under "Book now" */
+.px__wa { margin: var(--space-3) 0 0; font-size: var(--text-sm); }
+.px__wa a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.px__wa svg { flex: none; }

@@ -95,7 +95,7 @@
                 headers: { "Content-Type": "application/json", Accept: "application/json" },
                 body: JSON.stringify(Object.assign({
                     access_key: WEB3FORMS_KEY,
-                    subject: (form.dataset.subjectPrefix || "New project enquiry") + ": " + (a.want_to_create || "Not sure"),
+                    subject: ((a.want_to_create || "").startsWith("VR for events") ? "New event booking" : (form.dataset.subjectPrefix || "New project enquiry")) + ": " + (a.want_to_create || "Not sure"),
                     from_name: "Ugaverse website",
                     replyto: a.email
                 }, a))

@@ -52,7 +52,7 @@
     document.querySelectorAll('a[href="#start"]').forEach((link) => {
         if (target.contains(link) || card.contains(link)) return;
         link.addEventListener("click", (event) => {
-            if (formIsClose()) return;   // near enough: the normal scroll to the form
+            if (!link.hasAttribute("data-open-popup") && formIsClose()) return;   // near enough: the normal scroll to the form
             event.preventDefault();
             open(link.getAttribute("data-preselect-create"));
         });
@@ -116,7 +116,7 @@
                 headers: { "Content-Type": "application/json", Accept: "application/json" },
                 body: JSON.stringify(Object.assign({
                     access_key: key,
-                    subject: (card.getAttribute("data-subject-prefix") || "New project enquiry (pop-up)") + ": " + a.interested_in,
+                    subject: (a.interested_in.startsWith("VR for events") ? "New event booking" : (card.getAttribute("data-subject-prefix") || "New project enquiry (pop-up)")) + ": " + a.interested_in,
                     from_name: "Ugaverse website",
                     replyto: a.email
                 }, a))
